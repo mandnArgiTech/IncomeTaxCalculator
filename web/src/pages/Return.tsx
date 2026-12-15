@@ -30,7 +30,7 @@ interface Summary {
 type SectionMeta = Record<string, { title: string; schedule: string; columns: Array<[string, string]> }>;
 
 const YEARS = ["2026-27", "2025-26"];
-const NUMERIC = /amount|value|salary|tds|gain|cost|income|rent|tax|interest|credit|proceeds|perquisite|allowances/;
+const NUMERIC = /amount|value|salary|tds|gain|cost|income|rent|tax|interest|credit|proceeds|perquisite|allowances|turnover|profit|^net$|expenses|qty|fmv|units/;
 
 export default function ReturnPage() {
   const { ask, go, draftVersion, selected } = useApp();

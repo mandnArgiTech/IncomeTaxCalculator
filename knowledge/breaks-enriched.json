@@ -61,9 +61,10 @@
  "compiled": "2026-12-15",
  "counts": {
   "catalogue": 410,
-  "added": 124,
-  "total": 534,
-  "updated_with_official_notes": 3
+  "added": 159,
+  "total": 569,
+  "updated_with_official_notes": 3,
+  "indian_stocks": 46
  },
  "breaks": [
   {
@@ -2154,7 +2155,8 @@
     "The ₹1.25 lakh is per person per year, not per account."
    ],
    "guidance_level": "specific",
-   "guidance_note": "Written for this entry from the Act, the Department's pages and the entry's own conditions."
+   "guidance_note": "Written for this entry from the Act, the Department's pages and the entry's own conditions.",
+   "topic": "indian-stocks"
   },
   {
    "id": "reinvest-home-sale",
@@ -2332,6 +2334,10 @@
     {
      "title": "Income-tax Act, 2025 · Section 111",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=148"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 121",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=158"
     }
    ],
    "situations": [
@@ -2340,7 +2346,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/capital-loss-carry-forward/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Depends on your figures.",
    "worth_up_to": null,
    "worth_basis": "case-specific",
@@ -2348,27 +2354,27 @@
    "deadline_words": "Claim in the return: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Short-term capital losses may offset eligible short- or long-term capital gains."
+     "step": "File on time",
+     "detail": "The loss carries forward only if the return is filed by the due date (Section 121)."
     },
     {
-     "step": "Do this",
-     "detail": "Reconcile losses, enter them in the relevant schedules and file by the applicable original due date."
+     "step": "Track by year",
+     "detail": "Keep a year-wise list of short-term and long-term losses; each expires after 8 tax years."
     },
     {
-     "step": "When",
-     "detail": "Claim on your return for tax year 2026–27. Check the filing due date for your case."
+     "step": "Set off",
+     "detail": "Brought-forward short-term losses offset any gain; long-term only long-term gains."
     }
    ],
    "what_you_need": [
-    "Broker, fund or bank statements",
-    "Contract notes or purchase and sale records"
+    "Previous returns (Schedule CFL)"
    ],
    "watch_out": [
-    "Long-term losses generally offset only long-term gains."
+    "A belated return loses the carry-forward of that year's loss."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "electric-vehicle-interest",
@@ -2899,12 +2905,12 @@
    "timing": "Check eligibility on redemption at maturity.",
    "sources": [
     {
-     "title": "Income-tax Act, 2025 · Section 70(1)(x)",
-     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=111"
+     "title": "Finance Act, 2026 · Section 43 substituting section 70(1)(x)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=43"
     },
     {
-     "title": "Finance Act, 2026 · Original issue and maturity requirement",
-     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=43"
+     "title": "Income-tax Act, 2025 · Section 70(1)(x)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=111"
     }
    ],
    "situations": [
@@ -2912,7 +2918,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/sovereign-gold-bond-maturity/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Depends on your figures: the tax saved is the eligible amount times your marginal rate (5.2%, 20.8% or 31.2% in the old regime, including cess).",
    "worth_up_to": null,
    "worth_basis": "no fixed cap",
@@ -2920,27 +2926,23 @@
    "deadline_words": "Claim in the return: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Individuals must subscribe at original issue and continuously hold the bond to maturity."
+     "step": "Check",
+     "detail": "Held from original issue till maturity by an individual: exempt."
     },
     {
-     "step": "Do this",
-     "detail": "Keep your original subscription and maturity redemption records."
-    },
-    {
-     "step": "When",
-     "detail": "Check eligibility on redemption at maturity."
+     "step": "Otherwise",
+     "detail": "Taxable: listed, 12-month rule, 12.5% long-term."
     }
    ],
    "what_you_need": [
-    "Broker, fund or bank statements",
-    "Contract notes or purchase and sale records"
+    "SGB statement"
    ],
    "watch_out": [
-    "Secondary-market purchases and premature redemption fall outside this exemption."
+    "Interest is taxable every year."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "agniveer-corpus-fund",
@@ -7587,8 +7589,12 @@
    "timing": "",
    "sources": [
     {
-     "title": "Income-tax Act, 2025 · Gazette of India, p. 148",
+     "title": "Income-tax Act, 2025 · Sections 109, 112",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=148"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 121",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=158"
     }
    ],
    "situations": [
@@ -7596,7 +7602,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/carry-forward-ordinary-business-losses/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Mostly a cash-flow or deferral benefit; the tax may be due later.",
    "worth_up_to": null,
    "worth_basis": "deferral",
@@ -7604,27 +7610,23 @@
    "deadline_words": "See the timing note",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Ordinary business loss is distinct from depreciation, speculation and specified-business loss."
+     "step": "Same year",
+     "detail": "Offset against any other head except salary (including capital gains)."
     },
     {
-     "step": "Do this",
-     "detail": "File by the original due date and keep the loss schedules and later utilisation history."
-    },
-    {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Carry forward",
+     "detail": "8 tax years against business income only, if filed by the due date."
     }
    ],
    "what_you_need": [
-    "Books of account and bank statements",
-    "Invoices, asset register and audit report where required"
+    "Broker tax P&L or capital gains statement for 2026–27"
    ],
    "watch_out": [
-    "A timely return is generally needed."
+    "Salary income can never absorb a business loss."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "carry-forward-speculation-losses",
@@ -7641,8 +7643,12 @@
    "timing": "",
    "sources": [
     {
-     "title": "Income-tax Act, 2025 · Gazette of India, p. 149",
+     "title": "Income-tax Act, 2025 · Section 113",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=149"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 121",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=158"
     }
    ],
    "situations": [
@@ -7650,7 +7656,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/carry-forward-speculation-losses/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Mostly a cash-flow or deferral benefit; the tax may be due later.",
    "worth_up_to": null,
    "worth_basis": "deferral",
@@ -7658,27 +7664,23 @@
    "deadline_words": "See the timing note",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Only qualifying speculation profit can absorb the carry-forward, and timely filing conditions apply."
+     "step": "Same year",
+     "detail": "Speculative (intraday) loss offsets only speculative profit."
     },
     {
-     "step": "Do this",
-     "detail": "Keep trade classifications and separate speculative loss schedules."
-    },
-    {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Carry forward",
+     "detail": "4 tax years, against speculative profit only, if filed by the due date."
     }
    ],
    "what_you_need": [
-    "Books of account and bank statements",
-    "Invoices, asset register and audit report where required"
+    "Broker tax P&L or capital gains statement for 2026–27"
    ],
    "watch_out": [
-    "Check the full conditions in the linked source before claiming."
+    "F&O is not speculative; its losses have wider set-off."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "carry-forward-specified-business-losses",
@@ -8905,8 +8907,16 @@
    "timing": "",
    "sources": [
     {
-     "title": "Finance Act, 2026 · Gazette of India, p. 42",
+     "title": "Finance Act, 2026 · Section 42 substituting section 69",
      "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=42"
+    },
+    {
+     "title": "Finance Act, 2026 · Section 2(40)(f) omitted",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=41"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 69(1)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=109"
     },
     {
      "title": "Finance Act, 2026 · Gazette of India, p. 43",
@@ -8918,7 +8928,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/share-buyback-under-the-2026-capital-gains-rules/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Depends on your figures.",
    "worth_up_to": null,
    "worth_basis": "case-specific",
@@ -8926,27 +8936,28 @@
    "deadline_words": "Claim in the return: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "The purchase and securities must be covered."
+     "step": "Compute",
+     "detail": "Gain = buyback price minus cost; holding period decides short or long term."
     },
     {
-     "step": "Do this",
-     "detail": "Check buyback dates and status and retain share acquisition and consideration records."
+     "step": "Rate",
+     "detail": "Tender through the exchange suffers STT: 20% or 12.5% above ₹1.25 lakh. Promoters add 10% / 17.5% (2% / 9.5% for domestic companies)."
     },
     {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Date check",
+     "detail": "Buybacks from 1 Oct 2024 to 31 Mar 2026 were taxed as dividend."
     }
    ],
    "what_you_need": [
-    "Grant letters and allotment records",
-    "Valuation reports and broker statements"
+    "Buyback acceptance letter",
+    "Broker tax P&L or capital gains statement for 2026–27"
    ],
    "watch_out": [
-    "Distinguish promoter status and the relevant short- or long-term rate."
+    "Promoter definition for unlisted companies includes holders of more than 10%."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "transfer-capital-assets-between-a-parent-and-wholly-owned-subsidiary",
@@ -15174,7 +15185,7 @@
    "timing": "",
    "sources": [
     {
-     "title": "Income-tax Act, 2025 · Gazette of India, p. 220",
+     "title": "Income-tax Act, 2025 · Section 196",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=220"
     }
    ],
@@ -15184,7 +15195,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/short-term-gains-on-eligible-listed-equity/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Saving is the difference between the normal slab rate and the 20% base rate treatment on the income concerned.",
    "worth_up_to": null,
    "worth_basis": "rate difference",
@@ -15192,27 +15203,33 @@
    "deadline_words": "See the timing note",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Covers specified equity shares, equity-oriented funds or business-trust units with securities transaction tax conditions and limited exceptions."
+     "step": "Check the asset",
+     "detail": "Listed equity share, equity-oriented fund unit or REIT/InvIT unit, STT paid on the sale, held 12 months or less."
     },
     {
-     "step": "Do this",
-     "detail": "Reconcile trades with broker statements and classify STT treatment."
+     "step": "Compute",
+     "detail": "Sale value minus cost and transfer expenses (not STT), FIFO for demat."
     },
     {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Tax",
+     "detail": "20% plus surcharge (capped at 15%) and cess. Residents can use unused basic exemption first."
+    },
+    {
+     "step": "Report",
+     "detail": "Schedule CG, short-term under section 196 (111A), quarter-wise."
     }
    ],
    "what_you_need": [
-    "Broker, fund or bank statements",
-    "Contract notes or purchase and sale records"
+    "Broker tax P&L or capital gains statement for 2026–27",
+    "CAMS / KFintech consolidated capital gains statement (mutual funds)"
    ],
    "watch_out": [
-    "Check the full conditions in the linked source before claiming."
+    "Rebate and 80C-type deductions cannot reduce this tax.",
+    "Sales without STT (off-market) are taxed at slab rates."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "use-unused-basic-exemption-against-eligible-capital-gains",
@@ -15346,6 +15363,10 @@
    "timing": "",
    "sources": [
     {
+     "title": "Income-tax Act, 2025 · Section 2(101)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=20"
+    },
+    {
      "title": "Income-tax Act, 2025 · Gazette of India, p. 22",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=22"
     },
@@ -15359,7 +15380,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/long-term-classification-for-listed-securities/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Depends on your figures.",
    "worth_up_to": null,
    "worth_basis": "case-specific",
@@ -15367,27 +15388,27 @@
    "deadline_words": "Claim in the return: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Use the definition for the exact asset and check exclusions such as specified mutual funds or covered debt."
+     "step": "Count months",
+     "detail": "Listed securities, equity fund units, UTI units, zero-coupon bonds: long-term if held more than 12 months. Others: more than 24 months."
     },
     {
-     "step": "Do this",
-     "detail": "Keep purchase and sale dates, listing status and product classification."
+     "step": "Add earlier periods",
+     "detail": "Include a previous owner's period for gifts and inheritance, and the old-company period after mergers or demergers."
     },
     {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Start dates",
+     "detail": "Bonus and rights shares: from allotment."
     }
    ],
    "what_you_need": [
-    "Broker, fund or bank statements",
-    "Contract notes or purchase and sale records"
+    "Tradebook with purchase dates"
    ],
    "watch_out": [
-    "Check the full conditions in the linked source before claiming."
+    "Holding is counted to the day: 12 months from a 15 March purchase ends on 15 March next year."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "long-term-classification-for-gold-and-other-assets",
@@ -15619,7 +15640,7 @@
    "category": "investing",
    "regime": "both",
    "kind": "computation",
-   "section": "Sections 73, 90",
+   "section": "Section 90(7)-(8)",
    "legacy": "55(2)(ac)",
    "amount": "Statutory January 2018 formula",
    "summary": "Eligible equity gains can use the protected cost formula for holdings acquired before February 2018.",
@@ -15628,12 +15649,12 @@
    "timing": "",
    "sources": [
     {
-     "title": "Income-tax Act, 2025 · Gazette of India, p. 119",
-     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=119"
+     "title": "Income-tax Act, 2025 · Section 90(7)-(8)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=135"
     },
     {
-     "title": "Income-tax Act, 2025 · Gazette of India, p. 135",
-     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=135"
+     "title": "Income-tax Act, 2025 · Gazette of India, p. 119",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=119"
     }
    ],
    "situations": [
@@ -15641,7 +15662,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/grandfathered-cost-for-eligible-pre-2018-listed-equity/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Depends on your figures.",
    "worth_up_to": null,
    "worth_basis": "case-specific",
@@ -15649,27 +15670,28 @@
    "deadline_words": "Claim in the return: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "The asset and transaction must fall within the protected listed-equity regime."
+     "step": "Find FMV",
+     "detail": "Highest price on 31 Jan 2018 on the exchange (last traded day before if not traded); NAV for unlisted fund units."
     },
     {
-     "step": "Do this",
-     "detail": "Save historical price data and original purchase and sale records."
+     "step": "Apply the formula",
+     "detail": "Cost = higher of actual cost and the lower of FMV and sale value."
     },
     {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Report",
+     "detail": "Show each grandfathered lot ISIN-wise in Schedule 112A with FMV."
     }
    ],
    "what_you_need": [
-    "Broker, fund or bank statements",
-    "Contract notes or purchase and sale records"
+    "31 Jan 2018 prices (most broker tax P&Ls include them)",
+    "Broker tax P&L or capital gains statement for 2026–27"
    ],
    "watch_out": [
-    "The formula caps deemed cost with reference to sale price."
+    "The step-up cannot create a loss: if sale value is below FMV, cost is capped at sale value or actual cost."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "set-off-current-year-short-term-capital-losses",
@@ -15686,7 +15708,7 @@
    "timing": "",
    "sources": [
     {
-     "title": "Income-tax Act, 2025 · Gazette of India, p. 147",
+     "title": "Income-tax Act, 2025 · Section 108(2)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=147"
     }
    ],
@@ -15695,7 +15717,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/set-off-current-year-short-term-capital-losses/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Depends on your figures.",
    "worth_up_to": null,
    "worth_basis": "case-specific",
@@ -15703,27 +15725,23 @@
    "deadline_words": "Claim in the return: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Apply the capital gains set-off priorities and treat restricted asset classes separately."
+     "step": "Order",
+     "detail": "Set the loss against the gains taxed highest first: slab-rate short-term gains, then 20% gains, then 12.5% gains."
     },
     {
-     "step": "Do this",
-     "detail": "Aggregate eligible trades and reconcile current-year offsets in your return."
-    },
-    {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Report",
+     "detail": "Schedule CYLA / CG intra-head set-off."
     }
    ],
    "what_you_need": [
-    "Broker, fund or bank statements",
-    "Contract notes or purchase and sale records"
+    "Broker tax P&L or capital gains statement for 2026–27"
    ],
    "watch_out": [
-    "Check the full conditions in the linked source before claiming."
+    "Capital losses never reduce salary, business or other income."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "set-off-current-year-long-term-capital-losses",
@@ -15740,7 +15758,7 @@
    "timing": "",
    "sources": [
     {
-     "title": "Income-tax Act, 2025 · Gazette of India, p. 147",
+     "title": "Income-tax Act, 2025 · Section 108(2)(b)",
      "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=147"
     }
    ],
@@ -15749,7 +15767,7 @@
    ],
    "url": "https://freefromtaxes.vercel.app/breaks/set-off-current-year-long-term-capital-losses/",
    "source_status": "catalogue",
-   "verification": "From Free From Taxes (reviewed 8 Dec 2026); not re-verified line by line",
+   "verification": "Checked against the official text on 15 Dec 2026",
    "worth": "Depends on your figures.",
    "worth_up_to": null,
    "worth_basis": "case-specific",
@@ -15757,27 +15775,23 @@
    "deadline_words": "Claim in the return: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)",
    "steps": [
     {
-     "step": "Check you qualify",
-     "detail": "Long-term loss cannot absorb ordinary income or short-term gains."
+     "step": "Only long-term",
+     "detail": "Set against long-term gains (12.5% section 197 first, then section 198 above the exemption)."
     },
     {
-     "step": "Do this",
-     "detail": "Calculate gain and loss by asset and tax classification."
-    },
-    {
-     "step": "When",
-     "detail": "Report it in the return for tax year 2026–27: 31 July 2027 (most individuals); 31 August 2027 (non-audit business); 31 October 2027 (audit cases)."
+     "step": "Carry forward",
+     "detail": "Unused long-term loss carries forward 8 years against long-term gains."
     }
    ],
    "what_you_need": [
-    "Broker, fund or bank statements",
-    "Contract notes or purchase and sale records"
+    "Broker tax P&L or capital gains statement for 2026–27"
    ],
    "watch_out": [
-    "Some asset classes are restricted."
+    "Setting a long-term loss against section 198 gains that the ₹1.25 lakh exemption would have covered wastes it."
    ],
-   "guidance_level": "general",
-   "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   },
   {
    "id": "convert-gold-into-an-electronic-gold-receipt",
@@ -29631,6 +29645,2084 @@
    ],
    "guidance_level": "general",
    "guidance_note": "Assembled from this entry's own eligibility, action and timing text plus standard document lists; not separately verified."
+  },
+  {
+   "id": "intraday-equity-is-speculative-business",
+   "title": "Intraday share trading is speculative business income",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "43(5)",
+   "section": "Section 2 business definitions, clause (31)",
+   "amount": "Slab rates",
+   "summary": "Shares bought and sold the same day without delivery are a speculative business, taxed at slab rates.",
+   "eligibility": "Any intraday equity trade settled without delivery. Exchange-traded futures and options are not speculative.",
+   "action": "Report net intraday profit or loss as speculative business income in ITR-3, Schedule BP.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 2, speculative transaction (31)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=103"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 113",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=149"
+    }
+   ],
+   "situations": [
+    "investor",
+    "self-employed"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Separate the trades",
+     "detail": "From the broker tax P&L, take intraday (same-day square-off) equity trades apart from delivery trades and F&O."
+    },
+    {
+     "step": "Work out net profit",
+     "detail": "Profit or loss on the trades, less brokerage, exchange and SEBI charges, stamp duty, GST and STT."
+    },
+    {
+     "step": "File ITR-3",
+     "detail": "Show it as speculative income in Schedule BP. A loss sets off only against speculative income and carries forward 4 years."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27",
+    "Contract notes or tradebook",
+    "Ledger of charges"
+   ],
+   "watch_out": [
+    "Turnover for intraday is the absolute sum of profits and losses (ICAI practice).",
+    "A speculative loss cannot reduce salary, capital gains or F&O profit."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "futures-and-options-are-non-speculative-business",
+   "title": "Futures and options are non-speculative business income",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "43(5)(d), 71",
+   "section": "Section 2 business definitions, clause (33); Section 109",
+   "amount": "Slab rates",
+   "summary": "Profit or loss from exchange-traded futures and options is ordinary business income at slab rates.",
+   "eligibility": "Trades in derivatives on a recognised stock exchange (equity, index, currency, commodity).",
+   "action": "Prepare a profit and loss for F&O and file ITR-3. A loss can reduce other income except salary this year, and carries forward 8 years.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 2, specified derivative transaction (33)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=103"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Sections 109, 112",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=148"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 32(k), STT deductible",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=55"
+    }
+   ],
+   "situations": [
+    "investor",
+    "self-employed"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Get the F&O P&L",
+     "detail": "Download the broker tax P&L with realised F&O profit, turnover and charges."
+    },
+    {
+     "step": "Deduct expenses",
+     "detail": "Brokerage, exchange fees, STT, stamp duty, GST, internet and advisory costs, depreciation on a computer used for trading."
+    },
+    {
+     "step": "Check audit and books",
+     "detail": "Work out turnover and check the books and audit limits (see the tax audit entry)."
+    },
+    {
+     "step": "Set off a loss",
+     "detail": "This year: against interest, rent, capital gains or other business income, not salary. Unused: carry forward 8 years against business income, only if the return is filed by the due date."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27",
+    "Ledger and contract notes",
+    "Bank statement for trading funds"
+   ],
+   "watch_out": [
+    "File by the due date or the loss will not carry forward (Section 121).",
+    "Using ITR-2 instead of ITR-3 for F&O is a defective return."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "fo-turnover-books-and-tax-audit",
+   "title": "F&O turnover, books of account and tax audit",
+   "category": "investing",
+   "regime": "both",
+   "kind": "filing",
+   "legacy": "44AA, 44AB",
+   "section": "Sections 62, 63",
+   "amount": "Audit above ₹10 crore turnover",
+   "summary": "Trading turnover decides whether you must keep books and get a tax audit.",
+   "eligibility": "Individuals with intraday, F&O or business delivery trading.",
+   "action": "Compute turnover the ICAI way and compare it with the limits.",
+   "timing": "Audit report by 30 September 2027 and return by 31 October 2027 if audited; 31 July 2027 otherwise",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 62(2)(d), books",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=96"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 63, tax audit",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=97"
+    }
+   ],
+   "situations": [
+    "investor",
+    "self-employed"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-10-31",
+   "deadline_words": "Audit report by 30 September 2027 and return by 31 October 2027 if audited; 31 July 2027 otherwise",
+   "steps": [
+    {
+     "step": "Compute turnover",
+     "detail": "F&O: absolute sum of profits and losses on each squared-off contract (ICAI Guidance Note on Tax Audit). Delivery trading as business: total sale value. Intraday: absolute sum of profits and losses."
+    },
+    {
+     "step": "Books",
+     "detail": "Keep books if business income exceeds ₹2.5 lakh or turnover exceeds ₹25 lakh in any of the three preceding years."
+    },
+    {
+     "step": "Audit",
+     "detail": "Audit is needed above ₹1 crore turnover, or ₹10 crore where cash receipts and payments are each at most 5% (normal for exchange trading). Also where you declared presumptive income in an earlier year and now show lower profit."
+    },
+    {
+     "step": "Due dates",
+     "detail": "Audit report one month before the return due date; return by 31 October 2027 if audited."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27",
+    "Turnover working"
+   ],
+   "watch_out": [
+    "The turnover method is from ICAI guidance, not the Act text.",
+    "Showing an F&O loss after opting for presumptive taxation in an earlier year can trigger audit."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "presumptive-taxation-for-trading",
+   "title": "Presumptive taxation for trading income",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "44AD",
+   "section": "Section 58(2), Table item 1",
+   "amount": "6% of digital turnover",
+   "summary": "Small businesses can declare 6% of digital turnover as profit; traders rarely benefit.",
+   "eligibility": "Resident individuals with turnover up to ₹2 crore (₹3 crore if cash receipts are at most 5%).",
+   "action": "Usually avoid it for F&O: it taxes 6% of turnover even when you made a loss, and leaving it has consequences for five years.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 58(2), presumptive business income",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=89"
+    }
+   ],
+   "situations": [
+    "investor",
+    "self-employed"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Compare",
+     "detail": "Compare 6% of turnover with your actual profit."
+    },
+    {
+     "step": "Decide",
+     "detail": "If actual profit is lower or a loss, report actual figures with books (and audit if required)."
+    },
+    {
+     "step": "Remember the lock-in",
+     "detail": "Opting out after opting in bars the scheme for five years and can require audit."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Whether F&O may use the scheme is a practice question; speculative income is generally kept out."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "stt-rates-2026-27",
+   "title": "Securities transaction tax rates from 1 April 2026",
+   "category": "investing",
+   "regime": "both",
+   "kind": "rate",
+   "legacy": "STT",
+   "section": "Finance (No. 2) Act 2004, section 98, as amended by Finance Act 2026",
+   "amount": "F&O STT raised",
+   "summary": "STT on options rose to 0.15% and on futures to 0.05% from 1 April 2026.",
+   "eligibility": "Everyone trading on Indian exchanges; STT is collected by the exchange through your broker.",
+   "action": "Use the new rates when estimating trading costs; deduct STT only from business income, never from capital gains.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Finance Act, 2026 · Section 159, STT on options and futures",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=78"
+    },
+    {
+     "title": "Finance Bill 2026 memorandum · Increase in tax rates of STT",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf#page=65"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 72(3)(b), STT not deductible from capital gains",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=117"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Know the rates",
+     "detail": "Sale of option: 0.15% of premium. Option exercised: 0.15% of intrinsic value. Sale of futures: 0.05% of traded price. Delivery equity: 0.1% on buy and sell. Intraday: 0.025% on sell. Equity fund redemption: 0.001%."
+    },
+    {
+     "step": "Capital gains",
+     "detail": "STT is not a deductible expense when computing capital gains."
+    },
+    {
+     "step": "Business income",
+     "detail": "STT on trades of a business (intraday, F&O) is deductible."
+    }
+   ],
+   "what_you_need": [
+    "Contract notes"
+   ],
+   "watch_out": [
+    "Delivery, intraday and fund rates were not changed by Finance Act 2026 and are quoted from the existing schedule (not re-verified).",
+    "STT paid on both purchase and sale is a condition for the 12.5% section 198 rate on shares."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "dividends-taxed-at-slab-rates",
+   "title": "Dividends and mutual fund IDCW are taxed at slab rates",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "56(2)(i)",
+   "section": "Section 92 (Income from other sources)",
+   "amount": "Slab rates",
+   "summary": "Dividends from Indian companies and income distributions from funds are added to your income and taxed at your slab rate.",
+   "eligibility": "All resident shareholders and unit holders.",
+   "action": "Add every dividend, using the AIS and dividend statements, to Schedule OS with the quarter received.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 92, other sources",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=137"
+    },
+    {
+     "title": "Finance Act, 2026 · Section 44 substituting section 93(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=44"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Collect amounts",
+     "detail": "Use AIS (dividend lines per company), broker dividend reports and RTA statements."
+    },
+    {
+     "step": "Report gross",
+     "detail": "Report the gross dividend before TDS in Schedule OS, quarter-wise (it matters for advance-tax interest)."
+    },
+    {
+     "step": "Claim TDS",
+     "detail": "Claim the TDS shown in Form 26AS in Schedule TDS2."
+    }
+   ],
+   "what_you_need": [
+    "AIS / Form 26AS",
+    "Dividend statements"
+   ],
+   "watch_out": [
+    "From tax year 2026–27 no expense, including interest on borrowed money, can be deducted from dividends.",
+    "Surcharge on dividends is capped at 15%."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "no-interest-deduction-against-dividends",
+   "title": "No interest deduction against dividends from 2026–27",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "57",
+   "section": "Section 93(2), as substituted by Finance Act 2026",
+   "amount": "Deduction removed",
+   "summary": "Interest on money borrowed to buy shares or fund units can no longer be deducted from dividend or fund income.",
+   "eligibility": "Everyone with dividends or mutual fund income, from tax year 2026–27.",
+   "action": "Do not claim the old 20%-of-dividend interest deduction.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Finance Act, 2026 · Section 44 substituting section 93(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=44"
+    },
+    {
+     "title": "Finance Bill 2026 memorandum · Non-allowability of interest against dividend income",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf#page=63"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Stop the claim",
+     "detail": "Remove any interest deduction against dividends from your working."
+    },
+    {
+     "step": "Business route",
+     "detail": "Interest on borrowings used in a trading business is a business expense instead."
+    }
+   ],
+   "what_you_need": [
+    "Loan interest certificate (to show it is not claimed)"
+   ],
+   "watch_out": [
+    "The old rule allowed up to 20% of dividends; it is gone from 2026–27."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "tds-on-dividends",
+   "title": "TDS on dividends",
+   "category": "investing",
+   "regime": "both",
+   "kind": "credit",
+   "legacy": "194",
+   "section": "Section 393(1) Table item 7; Section 393(4) Table item 10",
+   "amount": "10% TDS",
+   "summary": "Indian companies deduct 10% TDS on dividends, except small non-cash dividends to individuals.",
+   "eligibility": "Resident shareholders. No TDS for an individual if paid other than in cash and the company's dividends to you in the year total ₹10,000 or less.",
+   "action": "Claim the TDS in your return; file Form 121 (earlier 15G/15H) with the company or RTA if your income is below taxable limits.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 393(1), Table item 7",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=402"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 393(4), Table item 10(f)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=414"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Check 26AS",
+     "detail": "Match TDS by company in Form 26AS with dividend statements."
+    },
+    {
+     "step": "Claim credit",
+     "detail": "Claim it in Schedule TDS2; the full dividend is still income."
+    },
+    {
+     "step": "Avoid TDS",
+     "detail": "If eligible, submit Form 121 to the RTA at the start of the year; update PAN and bank details to avoid higher TDS."
+    }
+   ],
+   "what_you_need": [
+    "Form 26AS / AIS",
+    "Dividend statements"
+   ],
+   "watch_out": [
+    "TDS is not the final tax: at higher slabs you pay the difference.",
+    "Non-residents suffer 20% (or treaty rate) TDS."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "The ₹10,000 and 10% figures were read from the Act text; TDS mechanics and forms not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "bonus-shares-nil-cost",
+   "title": "Bonus shares have nil cost",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "55(2)(aa)(iiia), 2(42A)",
+   "section": "Section 90(6)(d); Section 2(101)(c)(C)(IV)",
+   "amount": "Cost nil",
+   "summary": "Bonus shares or units have zero cost and their holding period starts on allotment.",
+   "eligibility": "Any shares or units allotted without payment because you held other shares or units.",
+   "action": "Use nil cost and the allotment date for bonus lots; the original shares keep their cost.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 90(6)(d)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=135"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 2(101)(c)(C)(IV)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=21"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Separate the lots",
+     "detail": "Record bonus shares as a separate lot dated on allotment with nil cost."
+    },
+    {
+     "step": "Grandfathering",
+     "detail": "Bonus shares allotted before 1 Feb 2018 can use the 31 Jan 2018 FMV step-up."
+    },
+    {
+     "step": "Sell in order",
+     "detail": "Demat sales use first-in-first-out, so older original shares go first."
+    }
+   ],
+   "what_you_need": [
+    "Corporate action record or holding statement"
+   ],
+   "watch_out": [
+    "Brokers sometimes show bonus shares with an average cost; correct it to nil."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "rights-shares-and-renounced-rights",
+   "title": "Rights shares and renounced rights entitlements",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "55(2)(aa)",
+   "section": "Section 90(6)(b), (c), (e); Section 2(101)(c)(C)(II)-(III)",
+   "amount": "Cost = amount paid",
+   "summary": "Rights shares cost what you paid; selling a rights entitlement gives a short-term gain with nil cost.",
+   "eligibility": "Shareholders offered rights issues.",
+   "action": "Track rights shares as a new lot from allotment; report renunciation proceeds as short-term gains.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 90(6)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=135"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 2(101)(c)(C)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=21"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Subscribed",
+     "detail": "Cost is the amount paid to the company; holding from allotment."
+    },
+    {
+     "step": "Renounced",
+     "detail": "The sale price of the entitlement is fully a short-term gain; holding from the offer date."
+    },
+    {
+     "step": "Bought entitlement",
+     "detail": "Cost is the price paid for the entitlement plus the amount paid to the company."
+    }
+   ],
+   "what_you_need": [
+    "Rights issue allotment advice",
+    "Broker statement for the entitlement sale"
+   ],
+   "watch_out": [
+    "Rights entitlements traded on the exchange are short-term; check the STT flag on the contract note."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "share-split-and-consolidation",
+   "title": "Share splits and consolidations",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "55",
+   "section": "Section 90 (cost) — practice",
+   "amount": "No tax on the split",
+   "summary": "A split or consolidation is not a sale; total cost and holding period carry over.",
+   "eligibility": "Shareholders whose shares are split or consolidated.",
+   "action": "Spread the original cost over the new number of shares and keep the original purchase dates.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 90, cost of acquisition",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=134"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Adjust quantity",
+     "detail": "Multiply quantity by the split ratio and divide cost per share by it."
+    },
+    {
+     "step": "Keep dates",
+     "detail": "Keep the original purchase dates for FIFO and the 12-month test."
+    }
+   ],
+   "what_you_need": [
+    "Corporate action record"
+   ],
+   "watch_out": [
+    "Not spelled out in the Act; settled practice and Department FAQs treat it this way."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "fifo-for-demat-holdings",
+   "title": "First-in-first-out for demat holdings",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "45(2A)",
+   "section": "Section 67(7)(c)",
+   "amount": "FIFO",
+   "summary": "Shares and units held in demat are sold in first-in-first-out order for cost and holding period.",
+   "eligibility": "Securities held through a depository.",
+   "action": "Match each sale with the oldest lots first, per demat account and security.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 67(7)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=105"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Order lots",
+     "detail": "List purchases by date for each ISIN."
+    },
+    {
+     "step": "Match sales",
+     "detail": "Each sale uses the oldest remaining lots; this decides short or long term and cost."
+    },
+    {
+     "step": "Several accounts",
+     "detail": "Apply FIFO within each demat account."
+    }
+   ],
+   "what_you_need": [
+    "Tradebook or holding statement with purchase dates"
+   ],
+   "watch_out": [
+    "You cannot pick a specific lot to sell for tax purposes in demat."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "transfer-expenses-deductible-stt-not",
+   "title": "Brokerage is deductible from capital gains; STT is not",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "48",
+   "section": "Section 72(1)(a), 72(3)(b)",
+   "amount": "Expenses deductible",
+   "summary": "Expenses wholly for the sale reduce the gain, but securities transaction tax does not.",
+   "eligibility": "All capital gains.",
+   "action": "Deduct brokerage, exchange charges, stamp duty and GST on them; add purchase-side charges to cost; leave STT out.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 72",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=117"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Sale side",
+     "detail": "Deduct brokerage and charges on the sale from the sale value."
+    },
+    {
+     "step": "Purchase side",
+     "detail": "Add brokerage and stamp duty on the purchase to cost."
+    },
+    {
+     "step": "STT",
+     "detail": "Ignore STT for capital gains."
+    }
+   ],
+   "what_you_need": [
+    "Contract notes",
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Broker reports sometimes net STT into charges; take it out."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "specified-mutual-funds-always-short-term",
+   "title": "Debt-oriented (specified) mutual funds are always short-term",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "50AA",
+   "section": "Section 76",
+   "amount": "Slab rates",
+   "summary": "Units of funds with more than 65% in debt bought on or after 1 April 2023 are taxed at slab rates however long you hold them.",
+   "eligibility": "Specified mutual funds: more than 65% in debt and money-market instruments, or 65% or more in such funds. Also market-linked debentures and unlisted bonds.",
+   "action": "Treat gains on these units as short-term at slab rates; no 12.5% rate, no indexation.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 76",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=123"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 76(5)(b), definition",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=124"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Classify the fund",
+     "detail": "Check the scheme category in the CAMS/KFintech statement; debt, liquid, money market, gilt and debt FoFs are usually specified funds."
+    },
+    {
+     "step": "Check purchase date",
+     "detail": "Units bought before 1 April 2023 follow the old rule: long-term after 24 months at 12.5%."
+    },
+    {
+     "step": "Report",
+     "detail": "Show gains as short-term (slab) in Schedule CG."
+    }
+   ],
+   "what_you_need": [
+    "CAMS / KFintech consolidated capital gains statement (mutual funds)"
+   ],
+   "watch_out": [
+    "Hybrid funds between 35% and 65% equity are not specified funds: 24-month rule, 12.5% long-term."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "hybrid-and-other-mutual-funds",
+   "title": "Hybrid, gold, international and other non-equity funds",
+   "category": "investing",
+   "regime": "both",
+   "kind": "rate",
+   "legacy": "2(42A), 112",
+   "section": "Sections 2(101), 197",
+   "amount": "12.5% long-term",
+   "summary": "Funds that are neither equity-oriented nor specified: long-term after 24 months (12 months if listed) at 12.5%.",
+   "eligibility": "Hybrid funds with 35–65% equity, gold and silver funds, international funds, and their listed ETFs.",
+   "action": "Classify each scheme; apply 24 months (unlisted units) or 12 months (listed ETFs) and 12.5% long-term, slab short-term.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 2(101)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=20"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 197",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=221"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Find the category",
+     "detail": "Use the fund factsheet or CAS category."
+    },
+    {
+     "step": "Apply the period",
+     "detail": "Unlisted units: 24 months. Exchange-listed ETF units: 12 months."
+    },
+    {
+     "step": "Rate",
+     "detail": "Long-term 12.5% without indexation; short-term at slab rates."
+    }
+   ],
+   "what_you_need": [
+    "CAMS / KFintech consolidated capital gains statement (mutual funds)"
+   ],
+   "watch_out": [
+    "International equity funds are not \"equity-oriented\" (they hold foreign shares)."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "etfs-tax-treatment",
+   "title": "ETFs: equity, gold, debt and international",
+   "category": "investing",
+   "regime": "both",
+   "kind": "rate",
+   "legacy": "111A, 112, 112A, 50AA",
+   "section": "Sections 2(101), 196, 197, 198, 76",
+   "amount": "Depends on the ETF",
+   "summary": "Equity ETFs are taxed like shares; other listed ETFs are long-term after 12 months at 12.5%.",
+   "eligibility": "Units of exchange-traded funds.",
+   "action": "Classify each ETF by its underlying holdings.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 2(101)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=20"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 198(8)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=223"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 76",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=123"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Equity ETF",
+     "detail": "65% or more in listed Indian equity: 20% short-term, 12.5% above ₹1.25 lakh long-term (12 months)."
+    },
+    {
+     "step": "Gold, silver, international ETF",
+     "detail": "Listed: long-term after 12 months at 12.5%; short-term at slab."
+    },
+    {
+     "step": "Debt ETF",
+     "detail": "If it is a specified mutual fund bought after 1 April 2023: always slab."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Index ETFs on foreign indices (Nasdaq, S&P) are not equity-oriented."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "reit-and-invit-units",
+   "title": "REIT and InvIT units",
+   "category": "investing",
+   "regime": "both",
+   "kind": "rate",
+   "legacy": "111A, 112A, 56(2)(xii), 10(23FD)",
+   "section": "Sections 196, 198; Section 92(2)(k); Schedule V",
+   "amount": "20% / 12.5%",
+   "summary": "Listed REIT and InvIT units are taxed like equity on sale; distributions are taxed by type.",
+   "eligibility": "Holders of units of business trusts.",
+   "action": "Use the trust's annual tax statement to split distributions into interest, dividend, rent and repayment.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 196",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=220"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 198",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=222"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 92(2)(k)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=138"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Sale",
+     "detail": "Held over 12 months: 12.5% above ₹1.25 lakh; otherwise 20% (STT paid)."
+    },
+    {
+     "step": "Distributions",
+     "detail": "Interest and rent are taxable; dividend is taxable unless the SPV is under the old regime exemption; repayment of debt beyond cost is taxed as other income."
+    },
+    {
+     "step": "Report",
+     "detail": "Use the trust's tax statement (usually Form 64B-equivalent / distribution breakup)."
+    }
+   ],
+   "what_you_need": [
+    "Trust tax statement",
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "The distribution split varies by trust; follow its statement."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Sale rates read from the Act; distribution treatment summarised from Schedule V and section 92(2)(k), not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "unlisted-shares-gains",
+   "title": "Unlisted shares, pre-IPO shares and private company stock",
+   "category": "equity",
+   "regime": "both",
+   "kind": "rate",
+   "legacy": "2(42A), 112",
+   "section": "Sections 2(101), 197",
+   "amount": "12.5% after 24 months",
+   "summary": "Unlisted shares are long-term after 24 months and taxed at 12.5% without indexation; short-term at slab.",
+   "eligibility": "Shares not listed on an Indian exchange, including employee shares of private companies.",
+   "action": "Collect the purchase or allotment value and sale agreement; compute the gain.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 2(101)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=20"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 197",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=221"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 92(2)(m)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=139"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Holding",
+     "detail": "More than 24 months is long-term."
+    },
+    {
+     "step": "Rate",
+     "detail": "12.5% long-term (no indexation); slab short-term."
+    },
+    {
+     "step": "Below fair value",
+     "detail": "Buying or receiving unlisted shares below fair value can be taxed as income from other sources for the buyer."
+    },
+    {
+     "step": "Reporting",
+     "detail": "Schedule CG and, if you hold them at year-end, Schedule AL where applicable; ITR-2."
+    }
+   ],
+   "what_you_need": [
+    "Share purchase agreement",
+    "Valuation report if relevant"
+   ],
+   "watch_out": [
+    "If sold in an IPO offer for sale, STT applies and the listed-equity rates (and grandfathering by CII ratio) apply."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "ipo-allotment-and-offer-for-sale",
+   "title": "IPO allotments and offers for sale",
+   "category": "equity",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "55(2)(ac)",
+   "section": "Sections 90(8)(b)(iv), 196, 198",
+   "amount": "Issue price is cost",
+   "summary": "IPO shares cost the issue price and are held from allotment; shares sold in an offer for sale use the listed-equity rates.",
+   "eligibility": "Investors applying in IPOs; holders of pre-IPO shares selling in an OFS.",
+   "action": "Use the allotment date and price; for pre-2018 unlisted shares sold in an OFS, compute grandfathered FMV with the CII ratio.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 90(8)(b)(iv)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=136"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 196",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=220"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Allotment",
+     "detail": "Cost = issue price; holding period starts on allotment."
+    },
+    {
+     "step": "Listing gains",
+     "detail": "Sale within 12 months: 20% short-term."
+    },
+    {
+     "step": "OFS by early holders",
+     "detail": "STT applies to the OFS, so 196/198 rates apply; pre-1 Feb 2018 shares use FMV = cost × CII 2017–18 / CII of first year held."
+    }
+   ],
+   "what_you_need": [
+    "Allotment advice",
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Application money refunds are not income."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "gifted-and-inherited-shares",
+   "title": "Gifted and inherited shares",
+   "category": "gifts",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "49(1), 2(42A), 56(2)(x)",
+   "section": "Section 73(1) Table item 1; Section 2(101)(c)(B); Section 92(2)(m)",
+   "amount": "Previous owner's cost",
+   "summary": "Shares received by gift or inheritance keep the previous owner's cost and holding period.",
+   "eligibility": "Anyone receiving shares or units by gift, will or inheritance.",
+   "action": "Ask the giver for their purchase records; gifts from non-relatives above ₹50,000 are taxable on receipt.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 73(1) Table item 1",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=118"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 2(101)(c)(B)(I)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=20"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 92(2)(m)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=139"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Receipt",
+     "detail": "Gift from a relative, on marriage, by will or inheritance: not taxable. From others: taxable if total FMV of gifts in the year exceeds ₹50,000."
+    },
+    {
+     "step": "Cost",
+     "detail": "Previous owner's cost (or 31 Jan 2018 FMV step-up for grandfathered lots)."
+    },
+    {
+     "step": "Holding",
+     "detail": "Add the previous owner's holding period."
+    },
+    {
+     "step": "Paperwork",
+     "detail": "Keep the gift deed or transmission documents and the off-market transfer slip."
+    }
+   ],
+   "what_you_need": [
+    "Gift deed / transmission letter",
+    "Previous owner's purchase records"
+   ],
+   "watch_out": [
+    "Gifts to a spouse can trigger clubbing of later income."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "clubbing-of-investment-income",
+   "title": "Clubbing of income from shares gifted to family",
+   "category": "family",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "64",
+   "section": "Section 99",
+   "amount": "Income added to yours",
+   "summary": "Dividends and gains on shares you gift to your spouse or son's wife, and your minor child's investment income, are taxed in your hands.",
+   "eligibility": "Individuals who transfer investments to a spouse or daughter-in-law without adequate consideration, or whose minor children earn income.",
+   "action": "Add clubbed income to your return; keep records of what was gifted.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 99",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=143"
+    }
+   ],
+   "situations": [
+    "investor",
+    "parent"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Spouse",
+     "detail": "Income from assets transferred without adequate consideration is clubbed with the giver."
+    },
+    {
+     "step": "Minor child",
+     "detail": "Clubbed with the parent with higher income; ₹1,500 per child is exempt."
+    },
+    {
+     "step": "Reinvested income",
+     "detail": "Income on income (reinvested dividends) is not clubbed."
+    }
+   ],
+   "what_you_need": [
+    "Gift records"
+   ],
+   "watch_out": [
+    "A genuine loan at interest avoids clubbing."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "basic-exemption-against-equity-gains",
+   "title": "Unused basic exemption reduces taxable equity gains",
+   "category": "investing",
+   "regime": "both",
+   "kind": "relief",
+   "legacy": "111A, 112, 112A provisos",
+   "section": "Sections 196(2), 197(2), 198(3)",
+   "amount": "Up to ₹4 lakh (new regime)",
+   "summary": "Residents with little other income can use the unused basic exemption limit against special-rate capital gains.",
+   "eligibility": "Resident individuals and HUFs only.",
+   "action": "If other income is below ₹4 lakh (new regime) or ₹2.5/3/5 lakh (old regime by age), reduce the gains by the shortfall.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 196(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=221"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 197(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=221"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 198(3)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=222"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Up to ₹80,000 (₹4 lakh × 20%) plus cess",
+   "worth_up_to": 83200,
+   "worth_basis": "₹4,00,000 × 20.8%",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Find the shortfall",
+     "detail": "Basic exemption minus income other than these gains."
+    },
+    {
+     "step": "Apply",
+     "detail": "Reduce 20% gains first, then 12.5% gains (tax software applies it)."
+    },
+    {
+     "step": "Rebate",
+     "detail": "Separately check the rebate rules: they do not cover these special-rate taxes."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Not available to non-residents."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "rebate-does-not-cover-equity-gains",
+   "title": "The ₹60,000 rebate does not cover tax on equity gains",
+   "category": "investing",
+   "regime": "both",
+   "kind": "rebate",
+   "legacy": "87A",
+   "section": "Section 156(2)-(3); Section 198(7)",
+   "amount": "Rebate limited",
+   "summary": "The new-regime rebate is capped at tax at slab rates, so special-rate capital gains tax stays payable even below ₹12 lakh.",
+   "eligibility": "Resident individuals with capital gains and total income near ₹12 lakh.",
+   "action": "Expect to pay 20%/12.5% tax on gains even if the rest of your income is covered by the rebate; gains count toward the ₹12 lakh test.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 156",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=186"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 198(7)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=223"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Total income test",
+     "detail": "Total income including capital gains must not exceed ₹12 lakh (new regime) or ₹5 lakh (old regime) for the rebate."
+    },
+    {
+     "step": "Cap",
+     "detail": "New regime: rebate cannot exceed tax at slab rates. Both regimes: no rebate against section 198 tax."
+    },
+    {
+     "step": "Plan",
+     "detail": "Spread large gains across years or use the ₹1.25 lakh exemption each year."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Marginal relief above ₹12 lakh is computed on slab tax only."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "chapter-viii-deductions-not-against-equity-gains",
+   "title": "Deductions like 80C cannot reduce equity gains",
+   "category": "investing",
+   "regime": "old",
+   "kind": "computation",
+   "legacy": "111A(2), 112A(5)",
+   "section": "Sections 196(4), 198(6)",
+   "amount": "No deduction",
+   "summary": "Old-regime deductions reduce only income other than short-term (196) and long-term (198) equity gains.",
+   "eligibility": "Old-regime taxpayers with equity gains.",
+   "action": "Do not expect 80C or 80D to lower tax on these gains.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 196(4)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=221"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 198(6)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=223"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Check",
+     "detail": "If deductions exceed other income, the excess is wasted."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Section 197 gains are also excluded (Section 197(5))."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "ltcg-exemption-harvesting",
+   "title": "Use the ₹1.25 lakh exemption every year (gain harvesting)",
+   "category": "investing",
+   "regime": "both",
+   "kind": "timing",
+   "legacy": "112A",
+   "section": "Section 198(2)",
+   "amount": "₹1,25,000 a year",
+   "summary": "Selling and re-buying long-term equity to realise up to ₹1.25 lakh of tax-free gains each year resets your cost higher.",
+   "eligibility": "Holders of long-term listed equity or equity fund units with unrealised gains.",
+   "action": "Before 31 March, sell enough long-term units to realise gains up to the unused exemption, then buy back.",
+   "timing": "Act by 31 March 2027 (end of tax year 2026–27); report in the return by 31 July 2027",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 198(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=222"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Up to ₹15,600 a year (₹1.25 lakh × 12.5% + cess)",
+   "worth_up_to": 16250,
+   "worth_basis": "₹1,25,000 × 13%",
+   "deadline": "2027-03-31",
+   "deadline_words": "Act by 31 March 2027 (end of tax year 2026–27); report in the return by 31 July 2027",
+   "steps": [
+    {
+     "step": "Find unused exemption",
+     "detail": "₹1,25,000 minus section 198 gains already realised this year, after losses."
+    },
+    {
+     "step": "Pick lots",
+     "detail": "Sell the oldest lots (FIFO) that are long-term."
+    },
+    {
+     "step": "Buy back",
+     "detail": "Re-buy the next day to keep the position; the new lot is short-term again."
+    },
+    {
+     "step": "Costs",
+     "detail": "Weigh brokerage, STT and exit loads against the saving."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27",
+    "Holdings with purchase dates"
+   ],
+   "watch_out": [
+    "A new 12-month clock starts on the re-bought shares.",
+    "Losses set off before the exemption, so harvest losses and gains together carefully."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "tax-loss-harvesting",
+   "title": "Book losses before 31 March (tax-loss harvesting)",
+   "category": "investing",
+   "regime": "both",
+   "kind": "timing",
+   "legacy": "70, 74",
+   "section": "Sections 108, 111",
+   "amount": "Losses offset gains",
+   "summary": "Selling loss-making holdings before year end offsets this year's gains; unused losses carry forward 8 years.",
+   "eligibility": "Investors with realised gains and holdings below cost.",
+   "action": "Sell loss-making lots before 31 March, set them off, and re-buy if you still want them.",
+   "timing": "Act by 31 March 2027 (end of tax year 2026–27); report in the return by 31 July 2027",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 108(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=147"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 111",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=148"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-03-31",
+   "deadline_words": "Act by 31 March 2027 (end of tax year 2026–27); report in the return by 31 July 2027",
+   "steps": [
+    {
+     "step": "Find gains",
+     "detail": "Total short-term and long-term gains realised so far."
+    },
+    {
+     "step": "Pick losses",
+     "detail": "Short-term losses can offset any gain; long-term losses only long-term gains."
+    },
+    {
+     "step": "Sell and re-buy",
+     "detail": "No wash-sale rule exists in Indian law; the re-bought lot gets a new cost and date."
+    },
+    {
+     "step": "File on time",
+     "detail": "File by the due date to carry forward any unused loss."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Do not waste long-term losses against gains already covered by the ₹1.25 lakh exemption."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "advance-tax-on-capital-gains",
+   "title": "Advance tax on capital gains and dividends",
+   "category": "planning",
+   "regime": "both",
+   "kind": "timing",
+   "legacy": "234C proviso",
+   "section": "Section 425(4)",
+   "amount": "No interest if paid in later instalment",
+   "summary": "No interest for missing an advance-tax instalment because of capital gains or dividends, if you pay that tax in the remaining instalments.",
+   "eligibility": "Anyone with tax after TDS of ₹10,000 or more.",
+   "action": "After a large sale, pay the tax on it by the next instalment date (15 Sep, 15 Dec, 15 Mar) or by 31 March.",
+   "timing": "Instalments 15 Dec 2026 and 15 Mar 2027 for this year; any balance by 31 March 2027",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 425(4)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=448"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-03-15",
+   "deadline_words": "Instalments 15 Dec 2026 and 15 Mar 2027 for this year; any balance by 31 March 2027",
+   "steps": [
+    {
+     "step": "Estimate",
+     "detail": "Work out tax on the gain at 20% / 12.5% plus surcharge and cess."
+    },
+    {
+     "step": "Pay",
+     "detail": "Pay with challan in the next instalment (or by 31 March)."
+    },
+    {
+     "step": "Report",
+     "detail": "Fill the quarter-wise breakup of gains and dividends in the return so the relief applies."
+    }
+   ],
+   "what_you_need": [
+    "Challan receipts",
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Salaried people cannot rely on employer TDS for capital gains tax."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "nri-equity-gains",
+   "title": "NRIs selling Indian shares and funds",
+   "category": "abroad",
+   "regime": "both",
+   "kind": "rate",
+   "legacy": "111A, 112, 112A, 195",
+   "section": "Sections 196, 197, 198; Section 393(2)",
+   "amount": "Same rates, TDS by payer",
+   "summary": "NRIs pay the same capital gains rates and get the ₹1.25 lakh exemption, but cannot use the basic exemption against gains, and suffer TDS.",
+   "eligibility": "Non-resident individuals with Indian demat or mutual fund holdings.",
+   "action": "Collect the broker or fund house TDS certificate; file a return to claim refunds or treaty relief.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 196(2)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=221"
+    },
+    {
+     "title": "Income-tax Act, 2025 · Section 198(3)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=222"
+    }
+   ],
+   "situations": [
+    "abroad",
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Rates",
+     "detail": "20% short-term listed equity, 12.5% long-term (above ₹1.25 lakh for equity)."
+    },
+    {
+     "step": "TDS",
+     "detail": "Broker or fund deducts TDS on gains with surcharge and cess."
+    },
+    {
+     "step": "Treaty",
+     "detail": "With a tax residency certificate and Form 10F a treaty rate may apply."
+    },
+    {
+     "step": "Return",
+     "detail": "File ITR-2 to claim refund of excess TDS."
+    }
+   ],
+   "what_you_need": [
+    "TDS certificates",
+    "TRC and Form 10F if claiming treaty relief"
+   ],
+   "watch_out": [
+    "TDS rates were not separately verified; check the payer's certificate."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "delivery-trading-business-or-investment",
+   "title": "Delivery shares: investment or trading business?",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "",
+   "section": "CBDT Circular 6/2016",
+   "amount": "Your choice for listed shares held over 12 months",
+   "summary": "Frequent delivery trading can be business income; for listed shares held over 12 months you may choose capital gains, consistently.",
+   "eligibility": "Active traders who also hold delivery positions.",
+   "action": "Decide the treatment once and keep it consistent in later years.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "CBDT Circular 6/2016",
+     "url": "https://incometaxindia.gov.in/communications/circular/circular6_2016.pdf"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Circular not fetched (incometaxindia.gov.in blocks automated access); based on its published text",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Long holdings",
+     "detail": "Listed shares held more than 12 months: you may treat them as investments (capital gains) and the Department will not dispute it."
+    },
+    {
+     "step": "Short holdings",
+     "detail": "Frequency, volume, borrowed money and intention decide."
+    },
+    {
+     "step": "Be consistent",
+     "detail": "Once chosen, the treatment should stay the same in later years."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Carried over from the 1961 Act; its status under the 2025 Act was not separately verified."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "buyback-promoter-additional-tax",
+   "title": "Buyback gains: promoters pay extra tax",
+   "category": "equity",
+   "regime": "both",
+   "kind": "rate",
+   "legacy": "115QA (repealed concept)",
+   "section": "Section 69(2)-(3), as substituted by Finance Act 2026",
+   "amount": "Effective 30% (22% for domestic companies)",
+   "summary": "From 1 April 2026 buybacks are taxed as capital gains; promoters pay additional tax on top.",
+   "eligibility": "Shareholders tendering shares in a buyback under section 68 of the Companies Act. Promoters: SEBI buyback-regulation promoters for listed companies; others: Companies Act promoters or holders of more than 10%.",
+   "action": "Report buyback proceeds as a sale in Schedule CG; promoters add the additional tax.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Finance Act, 2026 · Section 42 substituting section 69",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=42"
+    },
+    {
+     "title": "Finance Act, 2026 · Section 2(40)(f) omitted",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=41"
+    },
+    {
+     "title": "Finance Bill 2026 memorandum · Taxation of buyback of shares",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf#page=66"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Non-promoters",
+     "detail": "Gain = buyback price minus cost; tender offers through the exchange suffer STT, so 20% short-term or 12.5% above ₹1.25 lakh long-term."
+    },
+    {
+     "step": "Promoters (not a company)",
+     "detail": "Additional 10% on short-term and 17.5% on long-term gains (effective 30%)."
+    },
+    {
+     "step": "Promoter companies",
+     "detail": "Additional 2% and 9.5% (effective 22%)."
+    },
+    {
+     "step": "Older buybacks",
+     "detail": "Buybacks from 1 Oct 2024 to 31 Mar 2026 were dividends with a separate capital loss; use the date to pick the rule."
+    }
+   ],
+   "what_you_need": [
+    "Buyback acceptance letter",
+    "Broker tax P&L or capital gains statement for 2026–27"
+   ],
+   "watch_out": [
+    "Odd-lot or off-market buybacks may not suffer STT: then 197 or slab rates apply."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "schedule-112a-scrip-wise-reporting",
+   "title": "Schedule 112A: share-by-share reporting",
+   "category": "planning",
+   "regime": "both",
+   "kind": "filing",
+   "legacy": "112A",
+   "section": "Section 198; ITR-2 / ITR-3 Schedule 112A",
+   "amount": "Filing requirement",
+   "summary": "Long-term listed equity sales are reported ISIN-wise with sale value, cost and 31 Jan 2018 FMV.",
+   "eligibility": "Anyone with long-term section 198 gains or losses.",
+   "action": "Prepare an ISIN-wise list from your broker and CAS statements before filing.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 198",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=222"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Collect",
+     "detail": "From each broker and CAMS/KFintech: ISIN, name, quantity, sale value, cost, FMV on 31 Jan 2018, transfer expenses."
+    },
+    {
+     "step": "Grandfathered lots",
+     "detail": "Enter each pre-1 Feb 2018 lot ISIN-wise with FMV."
+    },
+    {
+     "step": "Later lots",
+     "detail": "Lots bought after 31 Jan 2018 can be entered as a consolidated row in practice."
+    },
+    {
+     "step": "Upload",
+     "detail": "The portal accepts a CSV upload for Schedule 112A."
+    }
+   ],
+   "what_you_need": [
+    "Broker tax P&L or capital gains statement for 2026–27",
+    "CAMS / KFintech consolidated capital gains statement (mutual funds)"
+   ],
+   "watch_out": [
+    "The 31 Jan 2018 FMV is the highest price that day (NAV for unlisted units)."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Filing mechanics from ITR utility practice; form instructions for AY 2027-28 not yet published.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "ais-reconciliation-securities",
+   "title": "Reconcile AIS for share and fund sales and dividends",
+   "category": "planning",
+   "regime": "both",
+   "kind": "filing",
+   "legacy": "",
+   "section": "Annual Information Statement",
+   "amount": "Avoid mismatch notices",
+   "summary": "AIS reports your sales of securities and units, dividends and TDS; your return should agree or you should file feedback.",
+   "eligibility": "Anyone who sold shares or units or received dividends.",
+   "action": "Compare AIS sale values and dividends with broker and CAS totals; file AIS feedback for wrong entries.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income Tax Department · Annual Information Statement",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/annual-information-statement-ais"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Download AIS",
+     "detail": "From the e-filing portal: Services → AIS."
+    },
+    {
+     "step": "Match sales",
+     "detail": "Total sale value of equity shares and mutual fund units by broker/RTA vs your statements."
+    },
+    {
+     "step": "Match dividends",
+     "detail": "Dividend per company and TDS vs 26AS."
+    },
+    {
+     "step": "Feedback",
+     "detail": "Mark duplicates (for example, MF switches shown twice) or wrong values."
+    }
+   ],
+   "what_you_need": [
+    "AIS / TIS",
+    "Broker tax P&L or capital gains statement for 2026–27",
+    "CAMS / KFintech consolidated capital gains statement (mutual funds)"
+   ],
+   "watch_out": [
+    "AIS shows gross sale value, not gains; a large AIS value with small gains is normal."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "mutual-fund-switches-are-sales",
+   "title": "Mutual fund switches are sales",
+   "category": "investing",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "45, 47(xviii)-(xix)",
+   "section": "Section 67; Section 70(1)(zj)-(zk)",
+   "amount": "Taxable transfer",
+   "summary": "Switching from one scheme to another is a sale of the old units; plan consolidations and scheme mergers are not.",
+   "eligibility": "Mutual fund investors.",
+   "action": "Report switch-outs in Schedule CG; do not report consolidations or mergers.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 70(1)(zj)-(zk)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=116"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Switch",
+     "detail": "Switch-out = redemption at NAV on that date; switch-in = new purchase."
+    },
+    {
+     "step": "Merger",
+     "detail": "Units received in a scheme merger keep the old cost and dates."
+    },
+    {
+     "step": "Direct/regular plan change",
+     "detail": "A switch between plans of the same scheme is a sale unless it is a consolidation of plans."
+    }
+   ],
+   "what_you_need": [
+    "CAMS / KFintech consolidated capital gains statement (mutual funds)"
+   ],
+   "watch_out": [
+    "AIS often shows switches as sales: that is correct."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "esop-shares-of-indian-employer",
+   "title": "ESOP and RSU shares of an Indian employer",
+   "category": "equity",
+   "regime": "both",
+   "kind": "computation",
+   "legacy": "17(2)(vi), 49(2AA)",
+   "section": "Section 17 (perquisite); Section 73; Section 2(101)(c)(C)(V)",
+   "amount": "Cost = FMV taxed",
+   "summary": "On exercise or allotment, the discount is salary; on sale, cost is the FMV that was taxed and holding starts at allotment.",
+   "eligibility": "Employees exercising stock options or receiving RSUs of Indian companies.",
+   "action": "Use Form 16 perquisite values to set the cost of each ESOP/RSU lot.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 2(101)(c)(C)(V)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=21"
+    }
+   ],
+   "situations": [
+    "employee-equity",
+    "salaried"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Perquisite",
+     "detail": "FMV on exercise date minus amount paid is salary (in Form 16)."
+    },
+    {
+     "step": "Cost",
+     "detail": "That FMV becomes the cost for capital gains."
+    },
+    {
+     "step": "Holding",
+     "detail": "From allotment: listed shares 12 months, unlisted 24 months."
+    },
+    {
+     "step": "Start-ups",
+     "detail": "Eligible start-up employees can defer tax on the perquisite."
+    }
+   ],
+   "what_you_need": [
+    "Form 16 (perquisite details)",
+    "Allotment statements"
+   ],
+   "watch_out": [
+    "Sell-to-cover shares are sales too; report them."
+   ],
+   "guidance_level": "general",
+   "guidance_note": "Based on settled practice or ICAI/CBDT guidance rather than the Act text; not separately verified.",
+   "topic": "indian-stocks"
+  },
+  {
+   "id": "sgb-redemption-original-subscribers-only",
+   "title": "Sovereign Gold Bonds: tax-free only for original holders to maturity",
+   "category": "investing",
+   "regime": "both",
+   "kind": "exemption",
+   "legacy": "47(viic)",
+   "section": "Section 70(1)(x), as substituted by Finance Act 2026",
+   "amount": "Exempt redemption",
+   "summary": "Redemption of any SGB series is exempt only if you held it from original issue until maturity.",
+   "eligibility": "Individuals holding Sovereign Gold Bonds.",
+   "action": "Check whether you subscribed at issue; bonds bought on the exchange or redeemed early are taxable.",
+   "timing": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "sources": [
+    {
+     "title": "Finance Act, 2026 · Section 43 substituting section 70(1)(x)",
+     "url": "https://egazette.gov.in/WriteReadData/2026/271439.pdf#page=43"
+    },
+    {
+     "title": "Finance Bill 2026 memorandum · Exemption for Sovereign Gold Bond",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf#page=65"
+    }
+   ],
+   "situations": [
+    "investor"
+   ],
+   "url": null,
+   "source_status": "added",
+   "verification": "Checked against the official text on 15 Dec 2026",
+   "worth": "Depends on your gains and slab; see the steps.",
+   "worth_up_to": null,
+   "worth_basis": "not computed",
+   "deadline": "2027-07-31",
+   "deadline_words": "Report in the return: 31 July 2027 (most individuals); 31 October 2027 if your accounts are audited",
+   "steps": [
+    {
+     "step": "Original + maturity",
+     "detail": "Exempt."
+    },
+    {
+     "step": "Bought on exchange",
+     "detail": "Taxable on redemption or sale: listed, long-term after 12 months at 12.5%."
+    },
+    {
+     "step": "Interest",
+     "detail": "2.5% annual interest is taxable at slab rates every year."
+    }
+   ],
+   "what_you_need": [
+    "SGB holding statement",
+    "Allotment advice"
+   ],
+   "watch_out": [
+    "Applies from tax year 2026–27 to all SGB schemes."
+   ],
+   "guidance_level": "specific",
+   "guidance_note": "Written for this entry from the Act, the Finance Act 2026 and the Department's pages.",
+   "topic": "indian-stocks"
   }
  ],
  "enrichment": {
@@ -29648,8 +31740,9 @@
    "guidance_note"
   ],
   "worth_method": "Computed: rupee cap × 31.2% (30% slab + 4% cess); 20.8% and 5.2% also shown for old-regime brackets. Before surcharge. Rebates use the statutory amount.",
-  "specific_entries": 35,
-  "general_entries": 499,
-  "note": "Information, not advice."
+  "specific_entries": 68,
+  "general_entries": 501,
+  "note": "Information, not advice.",
+  "indian_stocks_update": "15 Dec 2026: 35 entries added and 10 checked and upgraded for Indian shares, funds and trading (topic \"indian-stocks\"); full rules in indian-stocks-2026.md."
  }
 }

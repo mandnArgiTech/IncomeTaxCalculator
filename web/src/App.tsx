@@ -1,5 +1,5 @@
 import {
-  BookOpenCheck, CalendarDays, Calculator, FileStack, Globe2, Home, KeyRound, Lock, MessageSquare, ReceiptText, Settings as Cog, ShieldCheck,
+  BookOpenCheck, CalendarDays, Calculator, FileStack, Globe2, Home, KeyRound, Lock, MessageSquare, ReceiptText, Settings as Cog, ShieldCheck, TrendingUp,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, setOnLocked, setToken } from "./api";
@@ -11,6 +11,7 @@ import FastDsPage from "./pages/FastDs";
 import RegimePage from "./pages/Regime";
 import DeductionsPage from "./pages/Deductions";
 import CalendarPage from "./pages/Calendar";
+import StocksPage from "./pages/Stocks";
 import { dueSoon, useCalendar } from "./calendar";
 import DocumentsPage from "./pages/Documents";
 import AccountsPage from "./pages/Accounts";
@@ -21,6 +22,7 @@ const NAV: Array<{ id: Page; label: string; icon: ReactNode; group?: string }> =
   { id: "home", label: "Home", icon: <Home size={18} /> },
   { id: "chat", label: "Ask your CA", icon: <MessageSquare size={18} /> },
   { id: "return", label: "Prepare my return", icon: <ReceiptText size={18} />, group: "Guided" },
+  { id: "stocks", label: "Indian shares & funds", icon: <TrendingUp size={18} />, group: "Guided" },
   { id: "fastds", label: "FAST-DS check", icon: <Globe2 size={18} />, group: "Guided" },
   { id: "regime", label: "Regime planner", icon: <Calculator size={18} />, group: "Guided" },
   { id: "deductions", label: "Deductions finder", icon: <BookOpenCheck size={18} />, group: "Guided" },
@@ -42,6 +44,7 @@ function Shell({ onLock }: { onLock: () => void }) {
     regime: <RegimePage />,
     deductions: <DeductionsPage />,
     calendar: <CalendarPage />,
+    stocks: <StocksPage />,
     documents: <DocumentsPage />,
     accounts: <AccountsPage />,
     settings: <SettingsPage />,

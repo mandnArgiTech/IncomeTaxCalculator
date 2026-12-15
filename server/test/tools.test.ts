@@ -4,7 +4,16 @@ import { buildSystemPrompt } from "../src/prompts.js";
 import { runTaxTool } from "../src/tools.js";
 
 describe("knowledge and tax tools", () => {
-  it("loads all 534 entries", () => expect(breaks()).toHaveLength(534));
+  it("loads all 569 entries, 46 on Indian stocks, with unique ids", () => {
+    expect(breaks()).toHaveLength(569);
+    expect(new Set(breaks().map((b) => b.id)).size).toBe(569);
+    expect(breaks().filter((b) => b.topic === "indian-stocks")).toHaveLength(46);
+  });
+  it("puts the Indian stocks guide in the system prompt", () => {
+    const p = buildSystemPrompt();
+    expect(p).toContain("<indian_stocks_guide>");
+    expect(p).toContain("Section 196");
+  });
   it("every entry is enriched and marked specific or general", () => {
     for (const b of breaks()) {
       expect(["specific", "general"]).toContain(b.guidance_level);

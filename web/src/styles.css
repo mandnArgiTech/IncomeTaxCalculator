@@ -286,3 +286,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 @media (max-width: 900px) { .card.event { flex-wrap: wrap; } .event-actions { flex-direction: row; } }
 .event-list > .card { margin: 0; }
 .drawer ol.steps li { font-size: 14px; color: var(--ink); }
+
+/* Indian shares & funds */
+.stocks-page .stack { max-width: none; gap: 14px; }
+.stocks-page .card.note { background: var(--accent-soft); border-color: transparent; }
+.card.muted { color: var(--muted); background: var(--panel-2); }
+.check.hint { background: var(--accent-soft); color: var(--ink); font-size: 14px; margin: 4px 0; }
+.err { color: var(--err); font-style: normal; }
+.table tr.warn-row td { background: var(--warn-bg); }
+input.mini, select.mini { width: 110px; padding: 4px 7px; font-size: 13px; border-radius: 6px; }
+select.mini.wide-mini { width: 170px; }
+.stocks-page .table td.small { min-width: 180px; }

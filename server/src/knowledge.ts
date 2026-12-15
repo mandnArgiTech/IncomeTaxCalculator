@@ -34,6 +34,8 @@ export interface TaxBreak {
   guidance_level?: "specific" | "general";
   guidance_note?: string;
   official_update?: unknown;
+  /** "indian-stocks" for entries about Indian shares, funds and trading. */
+  topic?: string;
 }
 
 export interface CalendarEvent {
@@ -71,6 +73,13 @@ export function catalogue(): Catalogue {
 }
 
 export const breaks = () => catalogue().breaks;
+
+let stocksCache: string | undefined;
+/** Rules for Indian shares, mutual funds and trading (knowledge/indian-stocks-2026.md). */
+export function indianStocksGuide(): string {
+  stocksCache ??= fs.readFileSync(path.join(KNOWLEDGE_DIR, "indian-stocks-2026.md"), "utf8");
+  return stocksCache!;
+}
 
 export function fastDsGuide(): string {
   fastDsCache ??= fs.readFileSync(path.join(KNOWLEDGE_DIR, "fast-ds-2026.md"), "utf8");

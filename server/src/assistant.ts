@@ -2,7 +2,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { EFFORT, MODEL } from "./config.js";
 import { buildSystemPrompt, profileBlock } from "./prompts.js";
-import { RETURN_TOOLS, runReturnTool, runTaxTool, TAX_TOOLS, validateInput } from "./tools.js";
+import { INVESTMENT_TOOLS, RETURN_TOOLS, runInvestmentTool, runReturnTool, runTaxTool, TAX_TOOLS, validateInput } from "./tools.js";
 
 type Tool = Anthropic.Beta.BetaTool;
 type Message = Anthropic.Beta.BetaMessageParam;
@@ -18,6 +18,7 @@ export type ChatEvent =
   | { type: "tool"; name: string; input: Record<string, unknown> }
   | { type: "tool_result"; name: string; ok: boolean; error?: string }
   | { type: "draft_updated"; tax_year: string }
+  | { type: "investments_updated" }
   | { type: "notice"; text: string }
   | { type: "error"; text: string }
   | { type: "done" };
@@ -39,12 +40,13 @@ export class Conversation {
   ) {
     this.system = [{ type: "text", text: buildSystemPrompt(), cache_control: { type: "ephemeral", ttl: "1h" } }];
     if (profileText.trim()) this.system.push({ type: "text", text: profileBlock(profileText) });
-    this.tools = [...TAX_TOOLS, ...RETURN_TOOLS, ...(extra?.tools ?? [])];
+    this.tools = [...TAX_TOOLS, ...RETURN_TOOLS, ...INVESTMENT_TOOLS, ...(extra?.tools ?? [])];
   }
 
   private async runTool(name: string, input: Record<string, unknown>): Promise<string> {
     if (TAX_TOOLS.some((t) => t.name === name)) return runTaxTool(name, input);
     if (RETURN_TOOLS.some((t) => t.name === name)) return runReturnTool(name, input);
+    if (INVESTMENT_TOOLS.some((t) => t.name === name)) return runInvestmentTool(name, input);
     const tool = this.extra?.tools.find((t) => t.name === name);
     if (!tool || !this.extra) throw new Error(`Unknown tool ${name}`);
     validateInput(tool, input);
@@ -131,6 +133,8 @@ export class Conversation {
           results.push({ type: "tool_result", tool_use_id: block.id, content: output });
           yield { type: "tool_result", name: block.name, ok: true };
           if (block.name === "update_return_draft") yield { type: "draft_updated", tax_year: String(input.tax_year) };
+          if (block.name === "send_investments_to_return") yield { type: "draft_updated", tax_year: "2026-27" };
+          if (block.name === "add_indian_investment_records" || block.name === "send_investments_to_return") yield { type: "investments_updated" };
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
           results.push({ type: "tool_result", tool_use_id: block.id, content: msg, is_error: true });

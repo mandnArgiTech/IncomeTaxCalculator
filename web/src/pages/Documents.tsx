@@ -50,7 +50,7 @@ export default function Documents() {
         <Upload size={22} />
         <div>{busy ? "Encrypting and saving…" : "Drop files here or click to choose"}</div>
         <div className="muted small">PDF, JSON, CSV, TXT or images, up to 25 MB each. Password-protected PDFs are unlocked with the PDF passwords saved under Accounts.</div>
-        <input ref={input} type="file" multiple hidden accept=".pdf,.json,.csv,.txt,.md,.xml,.tsv,.png,.jpg,.jpeg,.webp" onChange={(e) => e.target.files && upload(e.target.files)} />
+        <input ref={input} type="file" multiple hidden accept=".pdf,.json,.csv,.txt,.md,.xml,.tsv,.xlsx,.png,.jpg,.jpeg,.webp" onChange={(e) => e.target.files && upload(e.target.files)} />
       </div>
       {error && <div className="error">{error}</div>}
 

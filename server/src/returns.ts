@@ -38,6 +38,22 @@ export const SECTIONS: Record<string, { title: string; schedule: string; columns
       ["sale_value", "Sale value (Rs)"], ["cost", "Cost (Rs)"], ["gain", "Gain (Rs)"], ["source", "Source"],
     ],
   },
+  schedule_112a: {
+    title: "Listed equity sold long-term (share by share)",
+    schedule: "Schedule 112A",
+    columns: [
+      ["isin", "ISIN"], ["name", "Share / fund"], ["qty", "Quantity"], ["sale_value", "Sale value (Rs)"], ["actual_cost", "Actual cost (Rs)"],
+      ["fmv_2018", "FMV 31 Jan 2018 (Rs)"], ["cost", "Cost used (Rs)"], ["expenses", "Transfer expenses (Rs)"], ["gain", "Gain (Rs)"],
+    ],
+  },
+  trading_business: {
+    title: "Trading: intraday and F&O",
+    schedule: "Schedule BP (ITR-3)",
+    columns: [
+      ["nature", "Speculative (intraday) / non-speculative (F&O)"], ["turnover", "Turnover (Rs)"], ["profit", "Gross profit (Rs)"],
+      ["expenses", "Expenses (Rs)"], ["net", "Net profit or loss (Rs)"], ["source", "Source"],
+    ],
+  },
   other_sources: {
     title: "Other sources (interest, dividends)",
     schedule: "Schedule OS",
@@ -175,7 +191,28 @@ export function taxInputFor(d: ReturnDraft, regime: "new" | "old"): TaxInput {
   }
   hp = regime === "old" ? Math.max(hp, -200_000) : Math.max(hp, 0);
 
-  const cg = (type: string) => s.capital_gains.filter((r) => String(r.type) === type).reduce((t, r) => t + num(r.gain), 0);
+  const cg = (type: string) => Math.max(0, s.capital_gains.filter((r) => String(r.type) === type).reduce((t, r) => t + num(r.gain), 0));
+
+  // Trading (Schedule BP): speculative profit and F&O profit are slab income. A speculative loss
+  // only carries forward (s.113). An F&O loss is set off against other heads except salary
+  // (s.109): other income first, then capital gains (slab-rate gains, 20%, 12.5%).
+  const trading = s.trading_business ?? [];
+  const spec = trading.filter((r) => /spec|intraday/i.test(String(r.nature)) && !/non/i.test(String(r.nature))).reduce((t, r) => t + num(r.net), 0);
+  const nonSpec = trading.filter((r) => !(/spec|intraday/i.test(String(r.nature)) && !/non/i.test(String(r.nature)))).reduce((t, r) => t + num(r.net), 0);
+  const gains = { stcg_other: cg("stcg_other"), stcg_equity: cg("stcg_equity"), ltcg_other: cg("ltcg_other"), ltcg_equity: cg("ltcg_equity") };
+  let other = otherOs + Math.max(0, hp) + Math.max(0, spec) + Math.max(0, nonSpec);
+  let businessLoss = nonSpec < 0 ? -nonSpec : 0;
+  if (businessLoss) {
+    const use = Math.min(businessLoss, other);
+    other -= use;
+    businessLoss -= use;
+    for (const k of ["stcg_other", "stcg_equity", "ltcg_other", "ltcg_equity"] as const) {
+      const u = Math.min(businessLoss, gains[k]);
+      gains[k] -= u;
+      businessLoss -= u;
+    }
+  }
+  const hpLoss = Math.min(0, hp);
   const deductions = s.deductions
     .filter((r) => (regime === "new" ? /new|both/i.test(String(r.regime)) : !/^new$/i.test(String(r.regime ?? ""))))
     .reduce((t, r) => t + num(r.amount), 0);
@@ -183,12 +220,12 @@ export function taxInputFor(d: ReturnDraft, regime: "new" | "old"): TaxInput {
   return {
     salary: Math.max(0, salary),
     // other STCG (e.g. foreign shares held up to 24 months) is taxed at slab rates
-    other_income: Math.max(0, otherOs + Math.max(0, cg("stcg_other")) + Math.max(0, hp)),
+    other_income: Math.max(0, other + gains.stcg_other),
     dividends,
-    stcg_equity: Math.max(0, cg("stcg_equity")),
-    ltcg_equity: Math.max(0, cg("ltcg_equity")),
-    ltcg_other: Math.max(0, cg("ltcg_other")),
-    deductions_old: regime === "old" ? deductions + Math.max(0, -hp) : 0,
+    stcg_equity: gains.stcg_equity,
+    ltcg_equity: gains.ltcg_equity,
+    ltcg_other: gains.ltcg_other,
+    deductions_old: regime === "old" ? deductions + Math.max(0, -hpLoss) : 0,
     deductions_new: regime === "new" ? deductions : 0,
     age: d.age ?? 30,
     resident: d.residential_status !== "non-resident",
@@ -213,6 +250,8 @@ export function suggestForm(d: ReturnDraft): { form: string; reason: string } {
   const ltcg112A = sum(s.capital_gains.filter((r) => String(r.type) === "ltcg_equity"), "gain");
   const income = taxInputFor(d, "new");
   const total = income.salary + income.other_income + income.dividends + income.stcg_equity + income.ltcg_equity + income.ltcg_other;
+  if ((s.trading_business ?? []).some((r) => num(r.net) !== 0 || num(r.turnover) !== 0))
+    return { form: "ITR-3", reason: "Intraday or F&O trading is business income, which needs ITR-3 (Schedule BP). Foreign assets and capital gains are reported in ITR-3 too." };
   if (foreign)
     return { form: "ITR-2", reason: "You have foreign assets or foreign income (including shares from a foreign employer), which must be reported in Schedules FA and FSI; ITR-1 does not allow them." };
   if (d.residential_status && d.residential_status !== "resident") return { form: "ITR-2", reason: "Non-residents and RNORs cannot use ITR-1." };
@@ -229,7 +268,22 @@ export function runChecks(d: ReturnDraft): Check[] {
   const suggestion = suggestForm(d);
 
   if (!d.residential_status) add("warning", "Residential status is not set. It decides whether foreign income is taxable and which schedules apply.");
-  if (d.itr_form && d.itr_form !== suggestion.form && suggestion.form === "ITR-2") add("error", `${d.itr_form} is selected, but ${suggestion.reason}`);
+  if (d.itr_form && d.itr_form !== suggestion.form && suggestion.form !== "ITR-1") add("error", `${d.itr_form} is selected, but ${suggestion.reason}`);
+
+  // Indian shares, funds and trading.
+  const trading = s.trading_business ?? [];
+  const turnover = sum(trading, "turnover");
+  if (turnover > 10 * 10_000_000) add("error", `Trading turnover is Rs ${Math.round(turnover).toLocaleString("en-IN")}, above Rs 10 crore: a tax audit (Section 63) is required before filing, and the return is due by 31 October.`);
+  else if (trading.length && (turnover > 25 * 100_000 || sum(trading, "net") > 250_000))
+    add("warning", "Trading turnover or profit is above the books-of-account limits (Section 62): keep a profit and loss account and balance sheet for ITR-3.");
+  if (trading.some((r) => num(r.net) < 0)) add("warning", "There is a trading loss. File by the due date (31 July, or 31 October if audited) so it can be carried forward.");
+  const s112 = s.schedule_112a ?? [];
+  if (s112.some((r) => !String(r.isin ?? "").trim())) add("warning", "Some Schedule 112A rows have no ISIN.");
+  const ltcgEq = sum(s.capital_gains.filter((r) => String(r.type) === "ltcg_equity"), "gain");
+  if (ltcgEq > 0 && s112.length === 0) add("warning", "Long-term listed-equity gains are entered but Schedule 112A (share by share) is empty. Use Indian stocks → Send to return, or add the rows.");
+  const indianCg = s.capital_gains.filter((r) => !r.country || /india/i.test(String(r.country)));
+  if (indianCg.length && !s.ais_reconciliation.some((r) => /securit|share|mutual|unit/i.test(String(r.item))))
+    add("warning", "Reconcile the AIS lines for sale of securities and mutual fund units with your capital gains before filing.");
   if (s.salary.length === 0) add("warning", "No salary entered. Add it from Form 16 (Part B).");
 
   const rsuInSalary = sum(s.salary, "rsu_perquisite");

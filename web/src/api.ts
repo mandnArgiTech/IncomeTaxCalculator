@@ -95,8 +95,9 @@ export type ChatEvent =
   | { type: "tool"; name: string; input: Record<string, unknown> }
   | { type: "tool_result"; name: string; ok: boolean; error?: string }
   | { type: "draft_updated"; tax_year: string }
+  | { type: "investments_updated"; tax_year?: string }
   | { type: "notice"; text: string }
   | { type: "error"; text: string }
   | { type: "done" };
 
-export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+export const inr = (n: number) => (Math.round(n) < 0 ? "−₹" : "₹") + Math.abs(Math.round(n)).toLocaleString("en-IN");

@@ -6,9 +6,12 @@
 |---|---|---|
 | Documents (ITRs, AIS, statements) | `<app data>/data/uploads/*.bin` | AES-256-GCM, one random IV per file; file names are kept only in an encrypted index |
 | Return drafts | `<app data>/data/returns/*.enc` | AES-256-GCM |
+| Indian shares & funds (trades, sales, holdings, dividends) | `<app data>/data/investments/*.enc` | AES-256-GCM; imported statements are also kept as encrypted documents |
 | Saved logins, PDF passwords, Claude API key | `<app data>/data/secrets.enc` | AES-256-GCM |
 | "About me" notes | `<app data>/data/profile.enc` | AES-256-GCM |
 | Data key | `vault.json`, wrapped | Wrapped with a key derived from your passcode by scrypt (N=2^17, r=8, p=1); held in memory only while unlocked, zeroed on lock |
+
+Spreadsheets are read by the app's own small .xlsx/.csv reader (no third-party parser, no macros or formulas run), with limits on file size, the number of entries and the size of each unpacked part.
 
 Wrong passcodes add an increasing delay after the third attempt. The app locks after 15 minutes without activity, which also forgets the conversation and closes any fetch window.
 

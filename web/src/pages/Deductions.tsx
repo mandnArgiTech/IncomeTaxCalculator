@@ -28,6 +28,7 @@ interface Break {
   what_you_need?: string[];
   watch_out?: string[];
   guidance_level?: "specific" | "general";
+  topic?: string;
   guidance_note?: string;
 }
 interface Meta {
@@ -47,6 +48,7 @@ export default function Deductions() {
   const [category, setCategory] = useState("all");
   const [situation, setSituation] = useState("any");
   const [sort, setSort] = useState("relevance");
+  const [topic, setTopic] = useState("any");
   const [open, setOpen] = useState<Break | null>(null);
 
   useEffect(() => {
@@ -61,10 +63,11 @@ export default function Deductions() {
       if (regime !== "any" && b.regime !== regime && b.regime !== "both") return false;
       if (category !== "all" && b.category !== category) return false;
       if (situation !== "any" && !(b.situations ?? []).includes(situation)) return false;
+      if (topic !== "any" && b.topic !== topic) return false;
       const hay = `${b.title} ${b.summary} ${b.section} ${b.legacy} ${b.id}`.toLowerCase();
       return words.every((w) => hay.includes(w));
     });
-  }, [all, q, regime, category, situation]);
+  }, [all, q, regime, category, situation, topic]);
   const sorted = useMemo(() => {
     if (sort === "worth") return [...list].sort((a, b) => (b.worth_up_to ?? -1) - (a.worth_up_to ?? -1));
     if (sort === "deadline") return [...list].sort((a, b) => (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999"));
@@ -92,6 +95,10 @@ export default function Deductions() {
         <select value={situation} onChange={(e) => setSituation(e.target.value)}>
           <option value="any">Anyone</option>
           {meta && Object.entries(meta.situations).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+        <select value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Topic">
+          <option value="any">All topics</option>
+          <option value="indian-stocks">Indian shares, funds and F&amp;O</option>
         </select>
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
           <option value="relevance">Sort: catalogue order</option>

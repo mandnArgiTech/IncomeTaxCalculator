@@ -9,6 +9,8 @@ import { Conversation, type ChatEvent } from "./assistant.js";
 import { DATA_DIR, MODEL, WEB_DIST_DIR } from "./config.js";
 import { deleteDoc, documentBlocks, listDocs, MAX_UPLOAD_BYTES, saveDoc, SUPPORTED } from "./documents.js";
 import { breaks, calendarIcs, catalogue, eventId, getBreak, taxCalendar } from "./knowledge.js";
+import { ASSET_TYPES, CATEGORIES } from "./equity.js";
+import { bookSummary, importFile, removeImport, sendToReturn, updateBook, type BookUpdate } from "./investments.js";
 import { applyUpdate, emptyDraft, listDrafts, loadDraft, saveDraft, SECTIONS, summarize, type ReturnDraft } from "./returns.js";
 import { apiKeyStatus, clearApiKey, makeClient, setApiKey, testApiKey } from "./settings.js";
 import { compareRegimes, type TaxInput } from "./taxCalc.js";
@@ -185,7 +187,7 @@ export function createApp(opts: { port: () => number }) {
       for (const f of files) {
         const name = Buffer.from(f.originalname, "latin1").toString("utf8");
         const ext = path.extname(name).toLowerCase();
-        if (!SUPPORTED.has(ext)) throw new Error(`${name}: unsupported type. Use PDF, JSON, CSV, TXT or an image.`);
+        if (!SUPPORTED.has(ext)) throw new Error(`${name}: unsupported type. Use PDF, XLSX, JSON, CSV, TXT or an image.`);
         let data = f.buffer;
         let note = "";
         if (ext === ".pdf") {
@@ -343,6 +345,51 @@ export function createApp(opts: { port: () => number }) {
     wrap((req) => {
       const d = applyUpdate({ tax_year: String(req.params.year) });
       return { draft: d, summary: summarize(d) };
+    }),
+  );
+
+  // ---- Indian shares, funds and trading
+  const investmentsView = () => ({ ...bookSummary(), meta: { asset_types: ASSET_TYPES, categories: CATEGORIES } });
+  api.get("/investments", wrap(() => investmentsView()));
+  api.put(
+    "/investments",
+    wrap((req) => {
+      const body = (req.body ?? {}) as BookUpdate;
+      updateBook({ ...body, source: body.source ? String(body.source).slice(0, 100) : "edited in app" });
+      return investmentsView();
+    }),
+  );
+  api.post(
+    "/investments/import",
+    upload.array("files"),
+    wrap(async (req) => {
+      const files = (req.files as Express.Multer.File[]) ?? [];
+      const results = [];
+      for (const f of files) {
+        const name = Buffer.from(f.originalname, "latin1").toString("utf8");
+        const ext = path.extname(name).toLowerCase();
+        if (![".csv", ".tsv", ".txt", ".xlsx"].includes(ext)) {
+          throw new Error(`${name}: import takes .csv or .xlsx files. For a PDF statement, add it under Documents and ask the assistant to read it.`);
+        }
+        const doc = saveDoc(f.buffer, name, "import", "investment statement");
+        const { result, importId } = importFile(f.buffer, name, doc.id);
+        results.push({ file: name, import_id: importId, format: result.format, counts: { trades: result.trades.length, sales: result.closed_lots.length, dividends: result.dividends.length }, notes: result.notes });
+      }
+      return { results, ...investmentsView() };
+    }),
+  );
+  api.delete(
+    "/investments/imports/:id",
+    wrap((req) => {
+      removeImport(String(req.params.id));
+      return investmentsView();
+    }),
+  );
+  api.post(
+    "/investments/to-return",
+    wrap(() => {
+      const { draft, notes } = sendToReturn();
+      return { notes, summary: summarize(draft) };
     }),
   );
 

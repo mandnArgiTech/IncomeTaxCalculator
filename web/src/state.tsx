@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { api, type ChatEvent, type DocItem, type Status } from "./api";
 
-export type Page = "home" | "chat" | "return" | "fastds" | "regime" | "deductions" | "calendar" | "documents" | "accounts" | "settings";
+export type Page = "home" | "chat" | "return" | "fastds" | "regime" | "deductions" | "calendar" | "stocks" | "documents" | "accounts" | "settings";
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -21,6 +21,9 @@ const TOOL_LABELS: Record<string, (i: Record<string, unknown>) => string> = {
   update_return_draft: (i) => `Updated ${i.section ? String(i.section).replace(/_/g, " ") : "details"} in the ${i.tax_year} return`,
   list_connected_accounts: () => "Checked your saved accounts",
   open_account_for_documents: (i) => `Opened ${i.site} in a browser window`,
+  get_indian_investments: (i) => `Opened your Indian shares and funds for ${i.tax_year}`,
+  add_indian_investment_records: (i) => `Added Indian share/fund records for ${i.tax_year}`,
+  send_investments_to_return: (i) => `Sent Indian capital gains to the ${i.tax_year} return`,
 };
 
 interface Ctx {
@@ -39,6 +42,7 @@ interface Ctx {
   newChat: () => Promise<void>;
   draftVersion: number;
   fetchVersion: number;
+  invVersion: number;
   bumpFetch: () => void;
 }
 
@@ -54,6 +58,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [draftVersion, setDraftVersion] = useState(0);
   const [fetchVersion, setFetchVersion] = useState(0);
+  const [invVersion, setInvVersion] = useState(0);
   const busyRef = useRef(false);
 
   const refreshStatus = useCallback(async () => setStatus(await api.get<Status>("/status")), []);
@@ -103,6 +108,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
                 return { ...m, steps };
               });
             else if (ev.type === "draft_updated") setDraftVersion((v) => v + 1);
+            else if (ev.type === "investments_updated") setInvVersion((v) => v + 1);
             else if (ev.type === "notice") update((m) => ({ ...m, notices: [...(m.notices ?? []), ev.text] }));
             else if (ev.type === "error") update((m) => ({ ...m, errors: [...(m.errors ?? []), ev.text] }));
           }
@@ -144,6 +150,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         newChat,
         draftVersion,
         fetchVersion,
+        invVersion,
         bumpFetch: () => setFetchVersion((v) => v + 1),
       }}
     >
