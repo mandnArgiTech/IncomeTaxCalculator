@@ -26,6 +26,19 @@ async function createWindow() {
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
 
+  // No background downloads: Chromium would otherwise fetch a spell-check
+  // dictionary from Google on start-up.
+  session.defaultSession.setSpellCheckerEnabled(false);
+  session.defaultSession.setSpellCheckerDictionaryDownloadURL("http://127.0.0.1:9/");
+
+  // The window may only talk to the local server. Claude API calls happen in
+  // the Node process, not in the window, so nothing else is needed here.
+  session.defaultSession.webRequest.onBeforeRequest((details, cb) => {
+    const u = details.url;
+    const local = u.startsWith(origin + "/") || u === origin;
+    cb({ cancel: !(local || u.startsWith("data:") || u.startsWith("blob:") || u.startsWith("devtools:")) });
+  });
+
   win = new BrowserWindow({
     width: 1320,
     height: 880,

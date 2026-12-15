@@ -16,7 +16,7 @@ Wrong passcodes add an increasing delay after the third attempt. The app locks a
 
 - **Claude API** (`api.anthropic.com`): your messages, the documents you attach to them, and tool results. Sent over HTTPS with your own API key. Anthropic's API terms and data-retention policy apply.
 - **Your accounts** (`eportal.incometax.gov.in`, Schwab, Fidelity): only when you press *Fetch documents*, in a separate browser window. Saved logins are typed only on the listed hosts for that site and only over HTTPS. The window uses a throwaway profile that's deleted when it closes, so no cookies or sign-ins remain.
-- Nothing else: no analytics, telemetry, crash reporting or update checks.
+- Nothing else: no analytics, telemetry, crash reporting or update checks. Chromium's background spell-check dictionary download is turned off, and the app window can only load pages from the local server (every other request is cancelled). Checked by recording the packaged app's network log at start-up.
 
 ## Local API
 
