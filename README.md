@@ -1,92 +1,47 @@
-# Personal CA Assistant
+# CA Assistant
 
-A local web app that works like a personal chartered accountant's assistant for Indian income tax, powered by Claude through your own Claude Platform (Anthropic API) account.
+A desktop app that works as your personal chartered accountant for Indian income tax. It's powered by Claude through your own Claude Platform account, and everything is done in the app: no terminal, no command line.
 
-> **Not a substitute for a qualified CA.** The assistant can be wrong. Check every figure and confirm any filing, payment, disclosure or regime decision with a Chartered Accountant before you act.
+- **Ask your CA**: answers for tax year 2026-27 under the Income-tax Act, 2025, grounded in a built-in catalogue of 534 tax breaks (sections, old 1961-Act numbers, limits, eligibility, sources) and the FAST-DS 2026 guide.
+- **Prepare my return**: collects Form 16, AIS/26AS and your Schwab and Fidelity statements, fills every schedule (salary with RSU perquisites, capital gains on foreign shares, Schedule FA, FSI, TR and Form 67, deductions, taxes paid), reconciles against AIS, checks the draft, suggests the ITR form, and computes tax under both regimes. You review and edit every figure, then print a filing sheet for the e-filing portal.
+- **FAST-DS check**: compares broker statements with your past returns, year by year, and tells you which gaps fall in Category 1 or 2 and what the scheme would cost. The scheme closes on **31 December 2026**.
+- **Regime planner** and **Deductions finder**.
+- **Fetch documents**: save your income tax portal, Schwab and Fidelity logins once. The app opens the site in a private browser window and fills in your login; you type the OTP or captcha and download, and every file lands in the app, encrypted.
 
-## What it does
+## Install (no command line)
 
-- **Tax Q&A for tax year 2026-27** under the Income-tax Act, 2025, grounded in a catalogue of 534 tax breaks (deductions, exemptions, rebates, special rates, filing provisions), each with its section, old 1961-Act section, limits, eligibility and sources.
-- **Old vs new regime comparison** with a deterministic calculator (slabs, standard deduction, rebate and marginal relief, capital-gains rates, surcharge with marginal relief, cess). Claude calls it for every figure, and there's also a calculator panel that works without the API.
-- **Reads your documents**: ITR PDFs and ITR JSON, Form 16, 26AS/AIS, Schwab and Fidelity statements, RSU vest histories, Form 1042-S, bank statements (PDF, JSON, CSV, TXT or images).
-- **FAST-DS 2026 review**: checks foreign assets and foreign income year by year against Schedule FA / FSI / TR and tells you which FAST-DS category each gap falls in and roughly what the scheme would cost. The scheme's last date is **31 December 2026**.
+1. Open the repository's **Actions** tab, choose **Build installers**, and click **Run workflow**. Or download an installer from the **Releases** page once one is published.
+2. When the build finishes, download the artifact for your computer: `.exe` (Windows), `.dmg` (Mac) or `.AppImage` (Linux), and open it.
+3. The installers are not yet code-signed, so the first launch shows a warning. On Windows choose *More info > Run anyway*; on a Mac, right-click the app, choose *Open*, then *Open*.
+4. Create a passcode, then open **Settings** and paste your Claude API key (from [platform.claude.com](https://platform.claude.com/settings/keys)). The app checks the key before saving it.
 
-## Setup
+Fetching documents uses Google Chrome or Microsoft Edge already on your computer, in a separate private window.
 
-Needs Python 3.10 or newer.
+## Security and privacy
 
-```bash
-git clone https://github.com/mandnArgiTech/IncomeTaxCalculator.git
-cd IncomeTaxCalculator
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+Your tax data is sensitive, so the app is built around these rules. Details and remaining risks are in [SECURITY.md](SECURITY.md).
 
-Give it your API credentials, either way works:
+- **Encrypted at rest.** Documents, return drafts, your "About me" notes, saved logins and the API key are encrypted with AES-256-GCM. The key is protected by your passcode (scrypt), so nothing is readable on disk without it. The app locks after 15 minutes idle.
+- **Only two kinds of connection.** Your questions and the documents you attach go to the Claude API to get an answer. Your saved logins are typed only into the matching website over HTTPS when you press *Fetch documents*. There's no analytics or telemetry, and no other servers.
+- **Locked-down app.** The local server listens on 127.0.0.1 only and needs a fresh random token on every call. The window is sandboxed, can't navigate away, and grants no permissions. The installer is built with Electron's hardening fuses on.
+- **Pinned dependencies.** Exact versions and a lockfile; every build runs the tests and `npm audit`.
 
-```bash
-ant auth login                       # browser sign-in to your Claude Console account, no key to copy
-# or
-export ANTHROPIC_API_KEY=sk-ant-...  # a key from https://platform.claude.com/settings/keys
-```
+## Limits
 
-You can also put `ANTHROPIC_API_KEY=...` in a `.env` file in this folder (it's git-ignored). Never commit a key.
+- The income tax department publishes each year's JSON upload format around April. Until the AY 2027-28 format is out, the app gives you a complete filing sheet to enter on the portal; JSON export will follow.
+- The tax calculator doesn't model losses brought forward, agricultural income, AMT or the full foreign-tax-credit computation; the assistant handles those in its explanation.
+- 16 catalogue entries rest on the Finance Bill 2026 memorandum and should be confirmed against the enacted Finance Act.
+- For FAST-DS declarations, updated or revised returns and replies to notices, the assistant gives a recommendation and suggests a professional review before you submit.
 
-If you use Claude Code and it warns that its own `/login` is expiring or has ended, run `/login` there first, so Claude Code doesn't switch to this Console sign-in and bill your API account for its own conversations.
-
-## Run
+## For developers
 
 ```bash
-python -m ca_assistant
+npm install
+npm run dev:server   # API on 127.0.0.1:8787
+npm run dev:web      # UI on http://localhost:5173
+npm test             # CA_TEST_BROWSER=1 also runs the real-browser fetch test
+npm run app          # build and open the desktop app
+npm run dist         # build an installer for this OS into release/
 ```
 
-Then open http://127.0.0.1:8000. The server listens only on your own computer.
-
-Optional settings (environment variables or `.env`):
-
-| Variable | Default | Meaning |
-|---|---|---|
-| `CA_MODEL` | `claude-opus-5-5` | Claude model |
-| `CA_EFFORT` | `high` | Thinking effort: `low`, `medium`, `high`, `xhigh`, `max` |
-| `CA_DATA_DIR` | `~/.ca-assistant` | Where uploads and your profile are kept |
-| `CA_PORT` | `8000` | Port |
-
-### Tell it about yourself (optional)
-
-Copy `profile.example.md` to `~/.ca-assistant/profile.md` and fill it in (residency, employer, brokers, which returns you filed). The assistant reads it at start-up so you don't have to repeat it. It stays outside the repo.
-
-## Using it for a FAST-DS check
-
-1. Upload each year's ITR (the acknowledgement PDF plus the full return PDF or JSON) and, for the same years, the Schwab and Fidelity year-end statements, the RSU award / vest history, Form 1042-S, and the dividend and sale reports.
-2. Tick the files and send: *"Check my ITRs and broker statements for FAST-DS gaps, year by year."*
-3. You get a table per year of what the statements show against what the return reports, each gap, its FAST-DS category (1: 60% of value, or 2: Rs 1 lakh flat fee), and an estimate. Take that to your CA before filing Form 1.
-
-## Privacy
-
-- Your documents are saved in `~/.ca-assistant/uploads` with owner-only permissions and are never written inside this repository. `.gitignore` also blocks PDFs, `.env` and `profile.md`.
-- A document is sent to the Anthropic API only with the message you attach it to, and is then part of that conversation until you click **New chat**. Delete a file from the list to remove it from disk.
-- The conversation is kept in memory only, and is lost when you stop the server.
-- The app uses the Messages API directly (not a hosted agent), so nothing is stored as a session on Anthropic's side. Anthropic's normal API data-retention terms apply.
-
-## How it works
-
-- `ca_assistant/assistant.py`: the Claude conversation. It streams responses with adaptive thinking, uses prompt caching for the large system prompt (the FAST-DS guide and the catalogue index), and runs three local tools: `search_tax_breaks`, `get_tax_break` and `compute_income_tax`. It opts in to server-side refusal fallbacks (`fallbacks: "default"`), so a request that the main model declines is retried on Anthropic's recommended fallback model.
-- `ca_assistant/tax_calc.py`: the tax calculator.
-- `ca_assistant/knowledge.py`: loads `knowledge/breaks-complete.json` (534 entries) and `knowledge/fast-ds-2026.md`.
-- `ca_assistant/app.py`: FastAPI server and API; `ca_assistant/static/index.html`: the web page.
-
-### Limits of the calculator
-
-It doesn't model losses brought forward, agricultural income, AMT, foreign tax credit, or every limit on rebates for special-rate income. Its rates for 2026-27 are as summarised in the catalogue (Finance Act 2026, First Schedule); 16 catalogue entries rest on the Finance Bill memorandum and should be checked against the enacted Finance Act.
-
-## Tests
-
-```bash
-pip install -r requirements-dev.txt
-pytest
-```
-
-## Updating the knowledge base
-
-Replace `knowledge/breaks-complete.json` and `knowledge/fast-ds-2026.md` with newer editions (same format) and restart the server.
+Code: `server/src` (Express API, Claude conversation and tools, tax calculator, return engine, vault, document fetching), `web/src` (React UI), `electron/main.ts` (desktop shell), `knowledge/` (tax-breaks catalogue and FAST-DS guide).

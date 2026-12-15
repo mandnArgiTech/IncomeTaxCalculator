@@ -1,15 +1,14 @@
-# Never commit tax documents, personal notes or keys
-private/
-uploads/
+# Never commit tax documents, personal data or keys
 *.pdf
-!knowledge/**/*.pdf
-profile.md
 .env
 .env.*
-!.env.example
+private/
+uploads/
 
-__pycache__/
-*.pyc
-.venv/
-venv/
-.pytest_cache/
+node_modules/
+dist/
+web/dist/
+release/
+coverage/
+*.log
+.DS_Store

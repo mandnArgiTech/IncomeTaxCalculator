@@ -1,0 +1,117 @@
+{
+  "name": "ca-assistant",
+  "productName": "CA Assistant",
+  "version": "1.0.0",
+  "description": "Personal CA assistant for Indian income tax, powered by Claude",
+  "private": true,
+  "type": "module",
+  "main": "dist/electron/main.js",
+  "author": "P Devi Prasad",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:server": "CA_PORT=8787 tsx watch server/src/main.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build:web": "vite build --config web/vite.config.ts",
+    "build:main": "tsc -p tsconfig.build.json",
+    "build": "npm run build:web && npm run build:main",
+    "app": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --publish never",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "audit": "npm audit --omit=dev"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.21.0",
+    "ajv": "8.20.0",
+    "express": "5.3.0",
+    "lucide-react": "1.92.0",
+    "multer": "2.5.0",
+    "mupdf": "1.28.6",
+    "playwright": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/multer": "2.3.0",
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
+  },
+  "build": {
+    "appId": "in.ca-assistant.desktop",
+    "productName": "CA Assistant",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "web/dist/**",
+      "knowledge/**",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asarUnpack": [
+      "node_modules/mupdf/**"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.finance",
+      "hardenedRuntime": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Finance"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "mandnArgiTech",
+      "repo": "IncomeTaxCalculator",
+      "releaseType": "release"
+    }
+  }
+}
