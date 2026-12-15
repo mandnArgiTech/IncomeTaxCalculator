@@ -2,7 +2,8 @@
 
 A desktop app that works as your personal chartered accountant for Indian income tax. It's powered by Claude through your own Claude Platform account, and everything is done in the app: no terminal, no command line.
 
-- **Ask your CA**: answers for tax year 2026-27 under the Income-tax Act, 2025, grounded in a built-in catalogue of 534 tax breaks (sections, old 1961-Act numbers, limits, eligibility, sources) and the FAST-DS 2026 guide.
+- **Tax calendar**: every 2026-27 due date (advance tax, FAST-DS, return, belated, revised and updated returns) with sources, reminders on the Home page and sidebar a week ahead, per-date reminder switches, and *Add to my calendar* (an .ics file with alerts a week and a day before).
+- **Ask your CA**: answers for tax year 2026-27 under the Income-tax Act, 2025, grounded in a built-in catalogue of 534 tax breaks (sections, old 1961-Act numbers, limits, eligibility, sources, plus what each is worth, its deadline, steps, documents needed and watch-outs), the tax calendar and the FAST-DS 2026 guide. 35 entries have guidance written from official text; the other 499 are marked *General guidance* in the app because their steps were assembled from the entry's own text.
 - **Prepare my return**: collects Form 16, AIS/26AS and your Schwab and Fidelity statements, fills every schedule (salary with RSU perquisites, capital gains on foreign shares, Schedule FA, FSI, TR and Form 67, deductions, taxes paid), reconciles against AIS, checks the draft, suggests the ITR form, and computes tax under both regimes. You review and edit every figure, then print a filing sheet for the e-filing portal.
 - **FAST-DS check**: compares broker statements with your past returns, year by year, and tells you which gaps fall in Category 1 or 2 and what the scheme would cost. The scheme closes on **31 December 2026**.
 - **Regime planner** and **Deductions finder**.

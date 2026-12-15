@@ -254,3 +254,35 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
   .sidebar { display: none; }
   .two-col, .summary-strip, .starters { grid-template-columns: 1fr; }
 }
+
+/* ---- enriched deductions */
+.tag.neutral { color: var(--muted); background: var(--panel-2); }
+.break-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.break-meta .tag { margin-left: 0; }
+.guidance-box { display: flex; gap: 8px; align-items: flex-start; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 13.5px; }
+.guidance-box.specific { background: var(--accent-soft); color: var(--accent); }
+.guidance-box.general { background: var(--warn-bg); color: var(--warn); }
+.guidance-box svg { flex: none; margin-top: 2px; }
+.drawer h4 { display: flex; align-items: center; gap: 6px; }
+.drawer ol.steps, .drawer ul { padding-left: 20px; margin: 6px 0 12px; }
+.drawer ol.steps li, .drawer ul li { margin: 4px 0; }
+.drawer ul.watch li::marker { color: var(--warn); }
+
+/* ---- tax calendar */
+.nav-count { margin-left: auto; background: var(--warn); color: var(--panel); font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 7px; line-height: 18px; }
+.event-list { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 18px; }
+.card.event { display: flex; gap: 16px; align-items: flex-start; }
+.card.event.past { opacity: .6; }
+.card.event.off .event-body { opacity: .7; }
+.card.event.urgent { border-color: var(--warn); box-shadow: 0 0 0 2px var(--warn-bg); }
+.event-date { flex: none; width: 70px; text-align: center; border-right: 1px solid var(--line); padding-right: 14px; }
+.event-day { font-size: 26px; font-weight: 700; line-height: 1.1; color: var(--accent); }
+.event-body { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.event-src { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.event-actions { flex: none; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.due-row { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.due-row:first-of-type { border-top: 0; }
+.due-row .tag { margin-left: 0; min-width: 92px; text-align: center; }
+@media (max-width: 900px) { .card.event { flex-wrap: wrap; } .event-actions { flex-direction: row; } }
+.event-list > .card { margin: 0; }
+.drawer ol.steps li { font-size: 14px; color: var(--ink); }

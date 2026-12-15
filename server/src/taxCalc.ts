@@ -2,7 +2,7 @@
  * Deterministic income-tax calculator for individuals, tax year 2026-27.
  *
  * Rates follow the Income-tax Act, 2025 and the First Schedule of the Finance
- * Act, 2026 as summarised in knowledge/breaks-complete.json:
+ * Act, 2026 as summarised in knowledge/breaks-enriched.json:
  *  - New regime (s.202): nil up to Rs 4 lakh, then 5/10/15/20/25/30% in Rs 4 lakh
  *    bands; standard deduction Rs 75,000; rebate (s.156) up to Rs 60,000 for
  *    residents with total income up to Rs 12 lakh, with marginal relief above it.

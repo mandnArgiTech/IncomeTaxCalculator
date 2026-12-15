@@ -1,0 +1,236 @@
+{
+ "name": "India income tax calendar, tax year 2026–27",
+ "compiled": "2026-12-15",
+ "note": "Site calendar (9 dates) checked against the Act, plus dates added from official sources. Check the Department for any extension. Information, not advice.",
+ "events": [
+  {
+   "date": "2026-06-15",
+   "title": "First advance tax instalment",
+   "detail": "Pay at least 15% of the year's advance tax.",
+   "who": "Anyone whose tax after TDS is ₹10,000 or more",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 408 (advance tax instalments)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=434"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2026-09-15",
+   "title": "Second advance tax instalment",
+   "detail": "Cumulative 45% of advance tax.",
+   "who": "Advance-tax payers",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 408 (advance tax instalments)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=434"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "Third advance tax instalment",
+   "detail": "Cumulative 75% of advance tax.",
+   "who": "Advance-tax payers",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 408 (advance tax instalments)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=434"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "FAST-DS 2026: last date for Form 1",
+   "detail": "Last date to declare undisclosed foreign assets or income under FAST-DS 2026. No declaration after this date.",
+   "who": "Residents with unreported foreign assets or income",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income Tax Department · FAQs on Form 1 of FAST-DS",
+     "url": "https://www.incometax.gov.in/iec/foportal/newdownloads/form1/of%20fast-ds-faq"
+    }
+   ],
+   "origin": "added",
+   "verification": "Checked against Income Tax Department FAQs"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Belated return for AY 2026–27 (income of April 2025 to March 2026)",
+   "detail": "Last date for a belated return under the 1961 Act, or completion of assessment if earlier.",
+   "who": "Anyone who missed the original due date for AY 2026–27",
+   "tax_year": "2025–26 (AY 2026–27)",
+   "sources": [
+    {
+     "title": "Income Tax Department · Transition to the new Act FAQ",
+     "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act-faq"
+    },
+    {
+     "title": "Finance Bill 2026 memorandum · Extending the period of filing revised return",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the Department FAQ (as cited by the site) and the memorandum"
+  },
+  {
+   "date": "2027-03-15",
+   "title": "Final advance tax instalment",
+   "detail": "Bring advance tax to 100%. Presumptive business and profession filers pay all of it by this date.",
+   "who": "Advance-tax payers, presumptive filers",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 408 (advance tax instalments)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=434"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "End of tax year 2026–27",
+   "detail": "Last date for 80C, 80D, NPS, donations and other payments to count for this year. Advance tax paid by today counts as paid in the year.",
+   "who": "Everyone claiming payment-based deductions",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 408 (advance tax instalments)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=434"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "Revised return for AY 2026–27 (with fee after 31 Dec 2026)",
+   "detail": "Finance Act 2026 extends the revised-return window under the 1961 Act from 9 to 12 months; a fee applies after 9 months (₹1,000 if income up to ₹5 lakh, ₹5,000 otherwise).",
+   "who": "Anyone correcting an AY 2026–27 return",
+   "tax_year": "2025–26 (AY 2026–27)",
+   "sources": [
+    {
+     "title": "Finance Bill 2026 memorandum · Extending the period of filing revised return",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
+    }
+   ],
+   "origin": "added",
+   "verification": "Checked against the Finance Bill 2026 memorandum (proposal); confirm the enacted wording"
+  },
+  {
+   "date": "2027-07-31",
+   "title": "Return due date: most individuals",
+   "detail": "Due date for \"any other assessee\": salaried people and others without business income needing audit (ITR-1, ITR-2).",
+   "who": "Salaried, pensioners, investors",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 263(1) due-date table",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=291"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2027-08-31",
+   "title": "Return due date: non-audit business and trusts",
+   "detail": "Due date for business or professional income without audit, and for trusts, after Finance Act 2026.",
+   "who": "Self-employed and small business (non-audit)",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Finance Bill 2026 memorandum · 31 August due date for non-audit business and trusts",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the Finance Bill 2026 memorandum (proposal); confirm the enacted wording"
+  },
+  {
+   "date": "2027-10-31",
+   "title": "Return due date: companies and audit cases",
+   "detail": "Companies, persons whose accounts are audited, and partners (and certain spouses) of audited firms.",
+   "who": "Audit cases",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 263(1) due-date table",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=291"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2027-11-30",
+   "title": "Return due date: transfer-pricing cases",
+   "detail": "Where a section 172 report is required, including partners and certain spouses.",
+   "who": "Transfer-pricing cases",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 263(1) due-date table",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=291"
+    }
+   ],
+   "origin": "site",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2027-12-31",
+   "title": "Belated return for tax year 2026–27",
+   "detail": "Nine months from the end of the tax year, or before assessment is completed if earlier. Late fee applies.",
+   "who": "Anyone who missed the due date",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 263(4)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=292"
+    }
+   ],
+   "origin": "added",
+   "verification": "Checked against the official text"
+  },
+  {
+   "date": "2028-03-31",
+   "title": "Revised return for tax year 2026–27",
+   "detail": "Twelve months from the end of the tax year after Finance Act 2026; fee for revisions after 9 months.",
+   "who": "Anyone correcting a 2026–27 return",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Finance Bill 2026 memorandum · Extending the period of filing revised return",
+     "url": "https://www.indiabudget.gov.in/doc/memo.pdf"
+    }
+   ],
+   "origin": "added",
+   "verification": "Checked against the Finance Bill 2026 memorandum (proposal); confirm the enacted wording"
+  },
+  {
+   "date": "2032-03-31",
+   "title": "Last date for an updated return for tax year 2026–27",
+   "detail": "48 months from the end of the financial year after the tax year; additional tax rises from 25% to 70% over time.",
+   "who": "Anyone who missed income",
+   "tax_year": "2026–27",
+   "sources": [
+    {
+     "title": "Income-tax Act, 2025 · Section 263(6)",
+     "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf#page=292"
+    }
+   ],
+   "origin": "added",
+   "verification": "Checked against the official text"
+  }
+ ]
+}

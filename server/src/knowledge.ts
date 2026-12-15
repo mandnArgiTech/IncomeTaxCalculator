@@ -1,4 +1,4 @@
-/** Tax-breaks catalogue (534 entries, TY 2026-27) and the FAST-DS 2026 guide. */
+/** Tax-breaks catalogue (534 enriched entries, TY 2026-27), tax calendar and the FAST-DS 2026 guide. */
 import fs from "node:fs";
 import path from "node:path";
 import { KNOWLEDGE_DIR } from "./config.js";
@@ -22,6 +22,36 @@ export interface TaxBreak {
   url?: string;
   source_status?: string;
   verification?: string;
+  worth?: string;
+  worth_up_to?: number | null;
+  worth_basis?: string;
+  deadline?: string | null;
+  deadline_words?: string;
+  steps?: Array<{ step: string; detail: string }>;
+  what_you_need?: string[];
+  watch_out?: string[];
+  /** "specific": written for this entry from official text. "general": assembled from the entry's own fields, not separately verified. */
+  guidance_level?: "specific" | "general";
+  guidance_note?: string;
+  official_update?: unknown;
+}
+
+export interface CalendarEvent {
+  date: string;
+  title: string;
+  detail: string;
+  who: string;
+  tax_year: string;
+  sources: Array<{ title: string; url: string }>;
+  origin: string;
+  verification: string;
+}
+
+interface Calendar {
+  name: string;
+  compiled: string;
+  note: string;
+  events: CalendarEvent[];
 }
 
 interface Catalogue {
@@ -33,9 +63,10 @@ interface Catalogue {
 
 let catalogueCache: Catalogue | undefined;
 let fastDsCache: string | undefined;
+let calendarCache: Calendar | undefined;
 
 export function catalogue(): Catalogue {
-  catalogueCache ??= JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, "breaks-complete.json"), "utf8"));
+  catalogueCache ??= JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, "breaks-enriched.json"), "utf8"));
   return catalogueCache!;
 }
 
@@ -44,6 +75,48 @@ export const breaks = () => catalogue().breaks;
 export function fastDsGuide(): string {
   fastDsCache ??= fs.readFileSync(path.join(KNOWLEDGE_DIR, "fast-ds-2026.md"), "utf8");
   return fastDsCache!;
+}
+
+export function taxCalendar(): Calendar {
+  calendarCache ??= JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, "tax-calendar.json"), "utf8"));
+  return calendarCache!;
+}
+
+/** Stable id for a calendar event (date plus position), used for dismissed reminders. */
+export const eventId = (e: CalendarEvent, i: number) => `${e.date}-${i}`;
+
+/** One line per event for the system prompt. */
+export function calendarIndex(): string {
+  return taxCalendar()
+    .events.map((e) => `${e.date} | ${e.title} | ${e.who} | ${e.detail}`)
+    .join("\n");
+}
+
+/** iCalendar file with reminders a week and a day before each date. */
+export function calendarIcs(skip: Set<string> = new Set()): string {
+  const esc = (t: string) => t.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+  const fold = (line: string) => line.match(/.{1,73}/gu)!.join("\r\n ");
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CA Assistant//India tax calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:India income tax dates"];
+  taxCalendar().events.forEach((e, i) => {
+    const id = eventId(e, i);
+    if (skip.has(id)) return;
+    const d = e.date.replaceAll("-", "");
+    const src = e.sources.map((s) => s.url).join(" ");
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:${id}@ca-assistant`,
+      "DTSTAMP:20261215T000000Z",
+      `DTSTART;VALUE=DATE:${d}`,
+      fold(`SUMMARY:${esc(e.title)}`),
+      fold(`DESCRIPTION:${esc(`${e.detail} Who: ${e.who}. ${src ? "Source: " + src : ""}`)}`),
+      ...[["P7D", "in a week"], ["P1D", "tomorrow"]].flatMap(([t, w]) => [
+        "BEGIN:VALARM", "ACTION:DISPLAY", `TRIGGER:-${t}`, fold(`DESCRIPTION:${esc(`${e.title} is due ${w}`)}`), "END:VALARM",
+      ]),
+      "END:VEVENT",
+    );
+  });
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n") + "\r\n";
 }
 
 /** One line per entry for the system prompt: id | title | regime | section (old section). */
@@ -67,6 +140,9 @@ export interface BreakBrief {
   legacy_section?: string;
   amount?: string;
   summary?: string;
+  worth?: string;
+  deadline?: string | null;
+  guidance_level?: string;
 }
 
 export function search(query: string, regime?: string, category?: string, limit = 8): BreakBrief[] {
@@ -97,6 +173,9 @@ export function search(query: string, regime?: string, category?: string, limit 
     legacy_section: b.legacy,
     amount: b.amount,
     summary: b.summary,
+    worth: b.worth,
+    deadline: b.deadline,
+    guidance_level: b.guidance_level,
   }));
 }
 

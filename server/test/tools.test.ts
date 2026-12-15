@@ -1,10 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { breaks, search } from "../src/knowledge.js";
+import { breaks, calendarIcs, search, taxCalendar } from "../src/knowledge.js";
 import { buildSystemPrompt } from "../src/prompts.js";
 import { runTaxTool } from "../src/tools.js";
 
 describe("knowledge and tax tools", () => {
   it("loads all 534 entries", () => expect(breaks()).toHaveLength(534));
+  it("every entry is enriched and marked specific or general", () => {
+    for (const b of breaks()) {
+      expect(["specific", "general"]).toContain(b.guidance_level);
+      expect(Array.isArray(b.steps) && Array.isArray(b.what_you_need) && Array.isArray(b.watch_out)).toBe(true);
+    }
+    expect(breaks().filter((b) => b.guidance_level === "specific").length).toBeGreaterThan(0);
+    const hit = search("standard deduction")[0];
+    expect(hit.guidance_level).toBe("specific");
+    expect(hit.worth).toBeTruthy();
+  });
+  it("loads the tax calendar and builds an .ics with reminders", () => {
+    const events = taxCalendar().events;
+    expect(events.length).toBeGreaterThanOrEqual(15);
+    expect(events.every((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date))).toBe(true);
+    const ics = calendarIcs();
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(events.length);
+    expect(ics).toContain("TRIGGER:-P7D");
+    expect(ics).toContain("TRIGGER:-P1D");
+    expect(calendarIcs(new Set([`${events[0].date}-0`])).match(/BEGIN:VEVENT/g)).toHaveLength(events.length - 1);
+    for (const line of ics.split("\r\n")) expect(line.length).toBeLessThanOrEqual(75);
+  });
   it("finds the standard deduction", () => {
     const hits = JSON.parse(runTaxTool("search_tax_breaks", { query: "standard deduction" }));
     expect(hits[0].id).toBe("standard-deduction");
@@ -23,5 +44,7 @@ describe("knowledge and tax tools", () => {
     const a = buildSystemPrompt();
     expect(a).toBe(buildSystemPrompt());
     expect(a).toContain("31 December 2026");
+    expect(a).toContain("<tax_calendar");
+    expect(a).toContain("Return due date: most individuals");
   });
 });

@@ -1,4 +1,4 @@
-import { ExternalLink, MessageSquare, Search } from "lucide-react";
+import { AlertTriangle, CalendarClock, ExternalLink, FileCheck2, Info, MessageSquare, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
 import { useApp } from "../state";
@@ -20,6 +20,15 @@ interface Break {
   situations?: string[];
   sources?: Array<{ title: string; url: string }>;
   verification?: string;
+  worth?: string;
+  worth_up_to?: number | null;
+  deadline?: string | null;
+  deadline_words?: string;
+  steps?: Array<{ step: string; detail: string }>;
+  what_you_need?: string[];
+  watch_out?: string[];
+  guidance_level?: "specific" | "general";
+  guidance_note?: string;
 }
 interface Meta {
   regimes: Record<string, string>;
@@ -37,6 +46,7 @@ export default function Deductions() {
   const [regime, setRegime] = useState("any");
   const [category, setCategory] = useState("all");
   const [situation, setSituation] = useState("any");
+  const [sort, setSort] = useState("relevance");
   const [open, setOpen] = useState<Break | null>(null);
 
   useEffect(() => {
@@ -55,6 +65,12 @@ export default function Deductions() {
       return words.every((w) => hay.includes(w));
     });
   }, [all, q, regime, category, situation]);
+  const sorted = useMemo(() => {
+    if (sort === "worth") return [...list].sort((a, b) => (b.worth_up_to ?? -1) - (a.worth_up_to ?? -1));
+    if (sort === "deadline") return [...list].sort((a, b) => (a.deadline ?? "9999").localeCompare(b.deadline ?? "9999"));
+    if (sort === "specific") return [...list].sort((a, b) => Number(b.guidance_level === "specific") - Number(a.guidance_level === "specific"));
+    return list;
+  }, [list, sort]);
 
   return (
     <div className="page">
@@ -77,10 +93,16 @@ export default function Deductions() {
           <option value="any">Anyone</option>
           {meta && Object.entries(meta.situations).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
+          <option value="relevance">Sort: catalogue order</option>
+          <option value="worth">Sort: biggest saving first</option>
+          <option value="deadline">Sort: earliest deadline first</option>
+          <option value="specific">Sort: specific guidance first</option>
+        </select>
       </div>
       <div className="muted small">{list.length} shown</div>
       <div className="break-list">
-        {list.slice(0, 200).map((b) => (
+        {sorted.slice(0, 200).map((b) => (
           <button key={b.id} className="card break" onClick={() => setOpen(b)}>
             <div className="row between">
               <strong>{b.title}</strong>
@@ -91,6 +113,11 @@ export default function Deductions() {
               {b.legacy ? ` · old ${b.legacy}` : ""} · {b.amount}
             </div>
             <div className="small">{b.summary}</div>
+            <div className="break-meta small">
+              {!!b.worth_up_to && <span className="tag">Saves up to {inr(b.worth_up_to)}</span>}
+              {b.deadline && <span className="tag neutral">By {fmtDate(b.deadline)}</span>}
+              <GuidanceTag level={b.guidance_level} />
+            </div>
           </button>
         ))}
       </div>
@@ -107,16 +134,74 @@ export default function Deductions() {
             </div>
             <div className="amount">{open.amount}</div>
             <p>{open.summary}</p>
+            <div className={`guidance-box ${open.guidance_level ?? "general"}`}>
+              <Info size={14} />
+              <div>
+                <strong>{open.guidance_level === "specific" ? "Specific guidance" : "General guidance"}</strong>
+                {open.guidance_note && <div className="small">{open.guidance_note}</div>}
+              </div>
+            </div>
+            {open.worth && (
+              <>
+                <h4>What it's worth</h4>
+                <p>{open.worth}</p>
+              </>
+            )}
+            {(open.deadline_words || open.deadline) && (
+              <>
+                <h4>
+                  <CalendarClock size={14} /> Deadline
+                </h4>
+                <p>{open.deadline_words || fmtDate(open.deadline!)}</p>
+              </>
+            )}
             {open.eligibility && (
               <>
                 <h4>Who qualifies</h4>
                 <p>{open.eligibility}</p>
               </>
             )}
-            {open.action && (
+            {open.steps?.length ? (
               <>
-                <h4>What to do</h4>
-                <p>{open.action}</p>
+                <h4>Steps</h4>
+                <ol className="steps">
+                  {open.steps.map((st, i) => (
+                    <li key={i}>
+                      <strong>{st.step}.</strong> {st.detail}
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : (
+              open.action && (
+                <>
+                  <h4>What to do</h4>
+                  <p>{open.action}</p>
+                </>
+              )
+            )}
+            {!!open.what_you_need?.length && (
+              <>
+                <h4>
+                  <FileCheck2 size={14} /> What you need
+                </h4>
+                <ul>
+                  {open.what_you_need.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {!!open.watch_out?.length && (
+              <>
+                <h4>
+                  <AlertTriangle size={14} /> Watch out
+                </h4>
+                <ul className="watch">
+                  {open.watch_out.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
               </>
             )}
             {open.timing && <p className="small muted">{open.timing}</p>}
@@ -142,5 +227,16 @@ export default function Deductions() {
         </div>
       )}
     </div>
+  );
+}
+
+const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+const fmtDate = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+
+function GuidanceTag({ level }: { level?: string }) {
+  return level === "specific" ? (
+    <span className="tag" title="Written for this entry from the Act and the Department's pages">Specific guidance</span>
+  ) : (
+    <span className="tag warn" title="Assembled from this entry's own text; not separately verified">General guidance</span>
   );
 }

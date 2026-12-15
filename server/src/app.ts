@@ -8,7 +8,7 @@ import * as accounts from "./accounts.js";
 import { Conversation, type ChatEvent } from "./assistant.js";
 import { DATA_DIR, MODEL, WEB_DIST_DIR } from "./config.js";
 import { deleteDoc, documentBlocks, listDocs, MAX_UPLOAD_BYTES, saveDoc, SUPPORTED } from "./documents.js";
-import { breaks, catalogue, getBreak } from "./knowledge.js";
+import { breaks, calendarIcs, catalogue, eventId, getBreak, taxCalendar } from "./knowledge.js";
 import { applyUpdate, emptyDraft, listDrafts, loadDraft, saveDraft, SECTIONS, summarize, type ReturnDraft } from "./returns.js";
 import { apiKeyStatus, clearApiKey, makeClient, setApiKey, testApiKey } from "./settings.js";
 import { compareRegimes, type TaxInput } from "./taxCalc.js";
@@ -16,6 +16,8 @@ import * as vault from "./vault.js";
 
 const IDLE_LOCK_MS = Number(process.env.CA_IDLE_LOCK_MINUTES || 15) * 60_000;
 const PROFILE_FILE = () => path.join(DATA_DIR, "profile.enc");
+const CALENDAR_PREFS_FILE = () => path.join(DATA_DIR, "calendar.enc");
+const dismissedEvents = () => new Set(vault.readJson<{ dismissed?: string[] }>(CALENDAR_PREFS_FILE(), {}).dismissed ?? []);
 
 interface State {
   token: string | null;
@@ -275,6 +277,34 @@ export function createApp(opts: { port: () => number }) {
       return b;
     }),
   );
+
+  // ---- tax calendar and reminders
+  api.get(
+    "/calendar",
+    wrap(() => {
+      const cal = taxCalendar();
+      const dismissed = dismissedEvents();
+      return {
+        name: cal.name,
+        note: cal.note,
+        compiled: cal.compiled,
+        events: cal.events.map((e, i) => ({ ...e, id: eventId(e, i), dismissed: dismissed.has(eventId(e, i)) })),
+      };
+    }),
+  );
+  api.put(
+    "/calendar/:id/reminder",
+    wrap((req) => {
+      const id = String(req.params.id);
+      if (!taxCalendar().events.some((e, i) => eventId(e, i) === id)) throw new Error("Not found");
+      const dismissed = dismissedEvents();
+      if ((req.body as { on?: unknown })?.on === false) dismissed.add(id);
+      else dismissed.delete(id);
+      vault.writeJson(CALENDAR_PREFS_FILE(), { dismissed: [...dismissed] });
+      return { ok: true };
+    }),
+  );
+  api.get("/calendar/ics", wrap(() => ({ ics: calendarIcs(dismissedEvents()) })));
 
   // ---- calculator
   api.post("/calculate", wrap((req) => compareRegimes(sanitizeTaxInput(req.body ?? {}))));

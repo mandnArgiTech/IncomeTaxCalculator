@@ -1,5 +1,5 @@
 import {
-  BookOpenCheck, Calculator, FileStack, Globe2, Home, KeyRound, Lock, MessageSquare, ReceiptText, Settings as Cog, ShieldCheck,
+  BookOpenCheck, CalendarDays, Calculator, FileStack, Globe2, Home, KeyRound, Lock, MessageSquare, ReceiptText, Settings as Cog, ShieldCheck,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, setOnLocked, setToken } from "./api";
@@ -10,6 +10,8 @@ import ReturnPage from "./pages/Return";
 import FastDsPage from "./pages/FastDs";
 import RegimePage from "./pages/Regime";
 import DeductionsPage from "./pages/Deductions";
+import CalendarPage from "./pages/Calendar";
+import { dueSoon, useCalendar } from "./calendar";
 import DocumentsPage from "./pages/Documents";
 import AccountsPage from "./pages/Accounts";
 import SettingsPage from "./pages/Settings";
@@ -22,6 +24,7 @@ const NAV: Array<{ id: Page; label: string; icon: ReactNode; group?: string }> =
   { id: "fastds", label: "FAST-DS check", icon: <Globe2 size={18} />, group: "Guided" },
   { id: "regime", label: "Regime planner", icon: <Calculator size={18} />, group: "Guided" },
   { id: "deductions", label: "Deductions finder", icon: <BookOpenCheck size={18} />, group: "Guided" },
+  { id: "calendar", label: "Tax calendar", icon: <CalendarDays size={18} />, group: "Guided" },
   { id: "documents", label: "Documents", icon: <FileStack size={18} />, group: "Your data" },
   { id: "accounts", label: "Accounts", icon: <KeyRound size={18} />, group: "Your data" },
   { id: "settings", label: "Settings", icon: <Cog size={18} />, group: "Your data" },
@@ -29,6 +32,7 @@ const NAV: Array<{ id: Page; label: string; icon: ReactNode; group?: string }> =
 
 function Shell({ onLock }: { onLock: () => void }) {
   const { page, go, status } = useApp();
+  const soon = dueSoon(useCalendar(), 7).length;
   let lastGroup: string | undefined;
   const pages: Record<Page, ReactNode> = {
     home: <HomePage />,
@@ -37,6 +41,7 @@ function Shell({ onLock }: { onLock: () => void }) {
     fastds: <FastDsPage />,
     regime: <RegimePage />,
     deductions: <DeductionsPage />,
+    calendar: <CalendarPage />,
     documents: <DocumentsPage />,
     accounts: <AccountsPage />,
     settings: <SettingsPage />,
@@ -60,6 +65,11 @@ function Shell({ onLock }: { onLock: () => void }) {
               <button className={`nav-item ${page === n.id ? "active" : ""}`} onClick={() => go(n.id)}>
                 {n.icon}
                 <span>{n.label}</span>
+                {n.id === "calendar" && soon > 0 && (
+                  <span className="nav-count" title={`${soon} date${soon === 1 ? "" : "s"} in the next 7 days`}>
+                    {soon}
+                  </span>
+                )}
               </button>
             </div>
           );

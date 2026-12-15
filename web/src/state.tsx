@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { api, type ChatEvent, type DocItem, type Status } from "./api";
 
-export type Page = "home" | "chat" | "return" | "fastds" | "regime" | "deductions" | "documents" | "accounts" | "settings";
+export type Page = "home" | "chat" | "return" | "fastds" | "regime" | "deductions" | "calendar" | "documents" | "accounts" | "settings";
 
 export interface ChatMessage {
   role: "user" | "assistant";

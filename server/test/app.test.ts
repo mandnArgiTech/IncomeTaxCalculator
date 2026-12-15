@@ -67,6 +67,24 @@ describe("local API security", () => {
     expect(await r.text()).toContain("Add your Claude API key in Settings");
   });
 
+  it("keeps calendar reminder choices, encrypted", async () => {
+    const h = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+    const cal = await (await fetch(`${base}/api/calendar`, { headers: h })).json();
+    const id = cal.events[0].id as string;
+    expect(cal.events[0].dismissed).toBe(false);
+    expect((await fetch(`${base}/api/calendar/${id}/reminder`, { method: "PUT", headers: h, body: JSON.stringify({ on: false }) })).status).toBe(200);
+    const again = await (await fetch(`${base}/api/calendar`, { headers: h })).json();
+    expect(again.events[0].dismissed).toBe(true);
+    const { ics } = await (await fetch(`${base}/api/calendar/ics`, { headers: h })).json();
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(cal.events.length - 1);
+    expect((await fetch(`${base}/api/calendar/nope/reminder`, { method: "PUT", headers: h, body: "{}" })).status).toBe(400);
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const raw = fs.readFileSync(path.join(process.env.CA_DATA_DIR!, "calendar.enc"));
+    expect(raw.subarray(0, 4).toString()).toBe("CAV1");
+    expect(raw.includes(Buffer.from(id))).toBe(false);
+  });
+
   it("locking invalidates the token", async () => {
     await post("/api/lock", {}, token);
     expect((await fetch(`${base}/api/documents`, { headers: { Authorization: `Bearer ${token}` } })).status).toBe(401);
