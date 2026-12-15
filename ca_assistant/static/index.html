@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal CA Assistant</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6a64; --line: #e3e1da;
+    --accent: #2f5d50; --accent-soft: #e6efe9; --warn-bg: #fff6e0; --warn-ink: #6a4a00; --err: #a3261b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171716; --panel: #21211f; --ink: #ecebe6; --muted: #9c9a92; --line: #34332f;
+            --accent: #7fb8a4; --accent-soft: #24332d; --warn-bg: #342b16; --warn-ink: #f0d79a; --err: #f08a7e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); height: 100vh; display: flex; flex-direction: column; }
+  header { padding: 12px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 16px; background: var(--panel); }
+  header h1 { font-size: 17px; margin: 0; }
+  header .meta { color: var(--muted); font-size: 13px; }
+  .banner { background: var(--warn-bg); color: var(--warn-ink); font-size: 13px; padding: 7px 20px; border-bottom: 1px solid var(--line); }
+  main { flex: 1; display: grid; grid-template-columns: 320px 1fr; min-height: 0; }
+  aside { border-right: 1px solid var(--line); overflow-y: auto; padding: 16px; background: var(--panel); }
+  aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
+  section + section { margin-top: 24px; }
+  .doc { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .doc .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .doc .tag { font-size: 11px; color: var(--accent); }
+  .doc button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 15px; }
+  .hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+  label.field { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 8px; font-size: 13px; margin: 5px 0; }
+  input[type=number] { width: 100%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; text-align: right; }
+  .btn { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; font: inherit; font-size: 14px; }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  #calcResult table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+  #calcResult td, #calcResult th { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: right; }
+  #calcResult td:first-child, #calcResult th:first-child { text-align: left; }
+  .verdict { margin-top: 8px; padding: 8px; border-radius: 8px; background: var(--accent-soft); font-size: 13px; }
+  .chat { display: flex; flex-direction: column; min-height: 0; }
+  #log { flex: 1; overflow-y: auto; padding: 20px max(20px, calc((100% - 820px) / 2)); }
+  .msg { margin: 0 0 18px; }
+  .msg.user .bubble { background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; display: inline-block; max-width: 100%; white-space: pre-wrap; }
+  .msg.user { text-align: right; }
+  .msg.user .bubble { text-align: left; }
+  .msg .attach { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .msg.assistant .bubble { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; overflow-x: auto; }
+  .bubble table { border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+  .bubble th, .bubble td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  .bubble pre { background: var(--bg); padding: 10px; border-radius: 8px; overflow-x: auto; }
+  .bubble code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  .bubble h1, .bubble h2, .bubble h3 { font-size: 16px; margin: 14px 0 6px; }
+  .bubble p { margin: 6px 0; }
+  details.thinking { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  details.thinking div { white-space: pre-wrap; padding: 6px 0 0 10px; border-left: 2px solid var(--line); }
+  .steps { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .error { color: var(--err); }
+  .notice { color: var(--warn-ink); font-size: 13px; }
+  form#composer { border-top: 1px solid var(--line); padding: 12px max(20px, calc((100% - 820px) / 2)); background: var(--panel); }
+  .pending { font-size: 12px; color: var(--muted); margin-bottom: 6px; min-height: 16px; }
+  .row { display: flex; gap: 8px; align-items: flex-end; }
+  textarea { flex: 1; resize: none; min-height: 44px; max-height: 200px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); font: inherit; background: var(--bg); color: var(--ink); }
+  .starters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .starters button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 16px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } aside { max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Personal CA Assistant</h1>
+  <span class="meta" id="meta">Indian income tax · tax year 2026-27</span>
+  <span style="flex:1"></span>
+  <button class="btn ghost" id="newChat" type="button">New chat</button>
+</header>
+<div class="banner">This assistant is not a substitute for a qualified Chartered Accountant. It can be wrong. Check every figure and confirm any filing, payment or disclosure decision with a CA before you act.</div>
+<main>
+  <aside>
+    <section>
+      <h2>Your documents</h2>
+      <input type="file" id="fileInput" multiple accept=".pdf,.json,.csv,.txt,.md,.xml,.tsv,.png,.jpg,.jpeg,.webp" hidden>
+      <button class="btn ghost" id="uploadBtn" type="button">Upload ITRs, statements…</button>
+      <p class="hint">PDF, ITR JSON, CSV, TXT or images. Files stay on this computer and are sent only to the Claude API, with the next message you tick them for.</p>
+      <div id="docs"></div>
+    </section>
+    <section>
+      <h2>Regime calculator</h2>
+      <form id="calc">
+        <label class="field">Salary (before std. deduction)<input type="number" name="salary" min="0" step="1000" value="0"></label>
+        <label class="field">Other slab income<input type="number" name="other_income" min="0" step="1000" value="0"></label>
+        <label class="field">Dividends<input type="number" name="dividends" min="0" step="1000" value="0"></label>
+        <label class="field">Equity STCG (20%)<input type="number" name="stcg_equity" min="0" step="1000" value="0"></label>
+        <label class="field">Equity LTCG (12.5%)<input type="number" name="ltcg_equity" min="0" step="1000" value="0"></label>
+        <label class="field">Other LTCG (12.5%)<input type="number" name="ltcg_other" min="0" step="1000" value="0"></label>
+        <label class="field">Old-regime deductions<input type="number" name="deductions_old" min="0" step="1000" value="0"></label>
+        <label class="field">New-regime deductions<input type="number" name="deductions_new" min="0" step="1000" value="0"></label>
+        <label class="field">Age<input type="number" name="age" min="0" max="120" value="35"></label>
+        <label class="field" style="grid-template-columns:1fr auto">Resident in India<input type="checkbox" name="resident" checked></label>
+        <button class="btn" type="submit">Compare regimes</button>
+      </form>
+      <div id="calcResult"></div>
+    </section>
+  </aside>
+  <div class="chat">
+    <div id="log">
+      <div class="msg assistant" id="welcome"><div class="bubble">
+        <p>Hello. Ask me about Indian income tax for 2026-27, compare the two regimes, or upload your ITRs and broker statements and I will go through them with you.</p>
+        <div class="starters">
+          <button type="button">Check my uploaded ITRs and Schwab/Fidelity statements for FAST-DS gaps, year by year</button>
+          <button type="button">Which deductions can I still claim under the new regime?</button>
+          <button type="button">How are RSUs from a US employer taxed in India, at vest and on sale?</button>
+          <button type="button">Explain FAST-DS Category 1 vs Category 2 with an example</button>
+        </div>
+      </div></div>
+    </div>
+    <form id="composer">
+      <div class="pending" id="pending"></div>
+      <div class="row">
+        <textarea id="input" placeholder="Ask a tax question…  (Enter to send, Shift+Enter for a new line)" rows="1"></textarea>
+        <button class="btn" id="send" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const log = $("#log"), input = $("#input"), sendBtn = $("#send");
+let docs = [];
+const selected = new Set();
+
+const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Small Markdown renderer: headings, bold/italic, code, lists, tables, links.
+function inline(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(src) {
+  const lines = src.split("\n"); let html = "", i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^```/.test(l)) { let code = []; i++; while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]); i++; html += `<pre><code>${esc(code.join("\n"))}</code></pre>`; continue; }
+    if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
+      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim()));
+      html += "<table><thead><tr>" + cells(l).map((c) => `<th>${c}</th>`).join("") + "</tr></thead><tbody>"; i += 2;
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) html += "<tr>" + cells(lines[i++]).map((c) => `<td>${c}</td>`).join("") + "</tr>";
+      html += "</tbody></table>"; continue;
+    }
+    const h = l.match(/^(#{1,4})\s+(.*)/); if (h) { html += `<h3>${inline(h[2])}</h3>`; i++; continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      const ordered = /^\s*\d+\./.test(l); html += ordered ? "<ol>" : "<ul>";
+      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) html += "<li>" + inline(lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, "")) + "</li>";
+      html += ordered ? "</ol>" : "</ul>"; continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    let para = []; while (i < lines.length && lines[i].trim() && !/^(```|#{1,4}\s|\s*([-*]|\d+\.)\s|\s*\|)/.test(lines[i])) para.push(lines[i++]);
+    if (!para.length) para.push(lines[i++]);
+    html += `<p>${para.map(inline).join("<br>")}</p>`;
+  }
+  return html;
+}
+
+async function loadStatus() {
+  const s = await (await fetch("/api/status")).json();
+  $("#meta").textContent = `Indian income tax · tax year 2026-27 · ${s.model}` + (s.profile_loaded ? " · profile loaded" : "");
+}
+async function loadDocs() { docs = await (await fetch("/api/documents")).json(); renderDocs(); }
+function renderDocs() {
+  const box = $("#docs"); box.innerHTML = "";
+  for (const d of docs) {
+    const row = document.createElement("div"); row.className = "doc";
+    row.innerHTML = `<input type="checkbox" ${selected.has(d.id) ? "checked" : ""} ${d.in_chat ? "disabled checked" : ""} title="Attach to next message">
+      <span class="name" title="${esc(d.name)}">${esc(d.name)}</span>${d.in_chat ? '<span class="tag">in chat</span>' : ""}<button title="Delete from this computer">×</button>`;
+    row.querySelector("input").onchange = (e) => { e.target.checked ? selected.add(d.id) : selected.delete(d.id); renderPending(); };
+    row.querySelector("button").onclick = async () => { await fetch(`/api/documents/${d.id}`, { method: "DELETE" }); selected.delete(d.id); loadDocs(); renderPending(); };
+    box.appendChild(row);
+  }
+  renderPending();
+}
+function renderPending() {
+  const names = docs.filter((d) => selected.has(d.id) && !d.in_chat).map((d) => d.name);
+  $("#pending").textContent = names.length ? `Attaching: ${names.join(", ")}` : "";
+}
+$("#uploadBtn").onclick = () => $("#fileInput").click();
+$("#fileInput").onchange = async (e) => {
+  const fd = new FormData(); for (const f of e.target.files) fd.append("files", f);
+  e.target.value = "";
+  const r = await fetch("/api/documents", { method: "POST", body: fd });
+  if (!r.ok) { alertInChat((await r.json()).detail || "Upload failed"); return; }
+  for (const d of await r.json()) selected.add(d.id);
+  loadDocs();
+};
+function alertInChat(text) { const m = addMsg("assistant"); m.bubble.innerHTML = `<p class="error">${esc(text)}</p>`; }
+
+function addMsg(role) {
+  $("#welcome")?.remove();
+  const el = document.createElement("div"); el.className = `msg ${role}`;
+  el.innerHTML = '<div class="bubble"></div>'; log.appendChild(el);
+  return { el, bubble: el.querySelector(".bubble") };
+}
+
+async function send(text) {
+  if (!text.trim() || sendBtn.disabled) return;
+  const attach = docs.filter((d) => selected.has(d.id) && !d.in_chat);
+  const u = addMsg("user"); u.bubble.textContent = text;
+  if (attach.length) u.el.insertAdjacentHTML("beforeend", `<div class="attach">📎 ${attach.map((d) => esc(d.name)).join(", ")}</div>`);
+  input.value = ""; sendBtn.disabled = true;
+
+  const a = addMsg("assistant");
+  a.bubble.innerHTML = '<details class="thinking"><summary>Thinking…</summary><div></div></details><div class="steps"></div><div class="body"></div>';
+  const think = a.bubble.querySelector(".thinking"), thinkText = think.querySelector("div"), steps = a.bubble.querySelector(".steps"), body = a.bubble.querySelector(".body");
+  let text_ = "", thought = "";
+  const labels = { search_tax_breaks: "Searched the tax catalogue", get_tax_break: "Read a catalogue entry", compute_income_tax: "Ran the tax calculator" };
+
+  try {
+    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, document_ids: attach.map((d) => d.id) }) });
+    if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let idx; while ((idx = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        if (!line.startsWith("data: ")) continue;
+        const ev = JSON.parse(line.slice(6));
+        if (ev.type === "text") { text_ += ev.text; body.innerHTML = md(text_); }
+        else if (ev.type === "thinking") { thought += ev.text; thinkText.textContent = thought; }
+        else if (ev.type === "tool") { steps.insertAdjacentHTML("beforeend", `<div>• ${labels[ev.name] || ev.name}${ev.input.query ? `: “${esc(ev.input.query)}”` : ev.input.id ? `: ${esc(ev.input.id)}` : ""}</div>`); }
+        else if (ev.type === "tool_result" && !ev.ok) { steps.insertAdjacentHTML("beforeend", `<div class="error">  ${esc(ev.error)}</div>`); }
+        else if (ev.type === "error") { body.insertAdjacentHTML("beforeend", `<p class="error">${esc(ev.text)}</p>`); }
+        else if (ev.type === "notice") { body.insertAdjacentHTML("beforeend", `<p class="notice">${esc(ev.text)}</p>`); }
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+  } catch (err) { body.insertAdjacentHTML("beforeend", `<p class="error">${esc(String(err.message || err))}</p>`); }
+  think.querySelector("summary").textContent = thought ? "Reasoning summary" : "";
+  if (!thought) think.remove();
+  sendBtn.disabled = false; attach.forEach((d) => selected.delete(d.id)); loadDocs();
+}
+
+$("#composer").onsubmit = (e) => { e.preventDefault(); send(input.value); };
+input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); } });
+input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; });
+document.querySelectorAll(".starters button").forEach((b) => (b.onclick = () => send(b.textContent)));
+$("#newChat").onclick = async () => { await fetch("/api/reset", { method: "POST" }); location.reload(); };
+
+$("#calc").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target), body = {};
+  for (const [k, v] of f.entries()) if (k !== "resident") body[k] = Number(v) || 0;
+  body.resident = e.target.resident.checked;
+  const r = await (await fetch("/api/calculate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+  const rows = [["Total income", "total_income"], ["Tax on slabs", "slab_tax"], ["Capital gains tax", null], ["Rebate + relief", null], ["Surcharge", "surcharge"], ["Cess", "cess"], ["Total tax", "total_tax"]];
+  const val = (x, key, label) => key ? x[key] : label === "Capital gains tax" ? x.tax_stcg_equity + x.tax_ltcg_equity + x.tax_ltcg_other : -(x.rebate + x.marginal_relief_rebate);
+  $("#calcResult").innerHTML = `<table><tr><th></th><th>New</th><th>Old</th></tr>${rows.map(([l, k]) => `<tr><td>${l}</td><td>${inr(val(r.new_regime, k, l))}</td><td>${inr(val(r.old_regime, k, l))}</td></tr>`).join("")}</table>
+    <div class="verdict">The <strong>${r.better_regime}</strong> regime is lower by ${inr(r.saving)}. Estimate only.</div>`;
+};
+
+loadStatus(); loadDocs();
+</script>
+</body>
+</html>
